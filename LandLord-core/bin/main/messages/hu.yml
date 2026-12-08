@@ -1,0 +1,453 @@
+Tag: '&8[&c&l!&8]'
+Disabled-World: '&7A földtámogatás le van tiltva ebben a világban'
+noPermissions: '&7Nincs jogod'
+noPermissionsCmd: '&cYou don''t have the permission to execute /%cmd%!'
+locOutsideWorld: '§7You can''t interact with the chunk %chunk% being outside of the world %world%!'
+pleaseWait: '&7Please Wait...'
+Commands:
+  Claim:
+    success: '&bSikeresen igényelted %chunk% darabot a(z) %world% világban'
+    p2pSuccess: '&bA(z) %player% játékos megvásárolta a darab %chunk% %world% világban %price% árban!'
+    notEnoughMoney: '&eNincs elég pénzed (%money%), hogy állíts egy darabot (%chunk%)'
+    moneyTook: '&4Fizettél %money% pénzt %chunk% földre'
+    alreadyClaimed: '&eEzt a darabot már %owner% állította'
+    limit: '&eElőbb meg kell vásárolnod több követelést (%regions%/%claims%)! Kattints a vásárláshoz!'
+    hardcap: '&eNem igényelhetsz több földet, mint %regions% régiót!!'
+    notAllowed: '&eNincs jogod ezt a földet igényelned!'
+    aborted: '&eMegszakított követelés!'
+    onlyClaimAdjacentChunks: '&cNem engedélyezheted a darab %land%-ot, mert nem egy szomszédos!'
+    needsGap: '&cNem lehet a darab %chunk%-ot, mert különbséget kell tenni a föld és a többiek földje között!'
+    boughtUp: '&bSikeresen megvásároltad %chunk% darabot %player%-tól %price% árért'
+    confirmation: '&aBiztos vagy benne, hogy a %chunk% darabot %price% árért szeretnéd igényelni? Kattints ide a megerősítéshez'
+  Info:
+    online: '&bONLINE'
+    noLastSeen: '&c-'
+    owned:
+      - '&f&lLand&c&lLord &a- Tulajdonú föld'
+      - '&7Földnév&8: &c%landid%'
+      - '&7Tulaj&8: &c%owner%   &7Utoljára látva: &c%lastseen%'
+      - '&7Tag&8: &c%member%'
+    advertised:
+      - '&f&lLand&c&lLord - Hirdetett föld'
+      - '&7Földnév&8: &c%landid%'
+      - '&7Tulaj&8: &c%owner%   &7Utoljára látva: &c%lastseen%'
+      - '&7Tag&8: &c%member%'
+      - '&7Ára&8: &c&o%price%'
+    inactive:
+      - '&f&lLand&c&lLord - Inaktív föld'
+      - '&7Földnév&8: &c%landid%'
+      - '&7Tulaj&8: &c%owner%   &7Utoljára látva: &c%lastseen%'
+      - '&7Tag&8: &c%member%'
+      - '&7Ára&8: &c&o%price%'
+    free:
+      - '&f&lLand&c&lLord &a- Szabad föld'
+      - '&7Földnév&8: &c%landid%'
+      - '&7&oÁra: &c&o%price%'
+  MultiClaim:
+    guiMessage: 'Claim %amount% lands (%cost%)'
+    chatMessage: '&aClick to confirm the purchase of %amount% lands! This will cost %cost%!'
+    noLands: '&cThere are no claimable lands in your selected radius!'
+    abort: '&cYou aborted the claim of %amount% lands!'
+    hugeSize: '&cMulticlaim''s size is too high for the server''s render distance. To avoid making the server lagging, even crashing, please use a value lower than %max_size%!'
+  MultiUnclaim:
+    confirm: '&cConfirm unclaim of your selected lands'
+    hugeSize: '&cMultiunclaim''s size is too high for the server''s render distance. To avoid making the server lagging, even crashing, please use a value lower than %max_size%!'
+    notOwnFreeLand: '&cYou do not own any land!'
+    success: '&7You successfully unclaimed %amount% selected chunk(s) &7and got &c%money% &7back'
+  MultiAddfriend:
+    noPlayer: '&7Could not find the player &8: &c%player%'
+    success: '&7Successfully added &c%player% &7to all &c%count% &7selected lands'
+    alreadyOwn: '&7You cannot add the owner as a member'
+  MultiUnfriend:
+    noPlayer: '&7Could not find following players&8: &c%players%'
+    success: '&7Successfully removed &c%players% &7from all &c%count% &7selected lands'
+    noFriend: '&c%player% &7is not a friend on any of your selected lands'
+  MultiListLands:
+    noLands: '&7You do not own any land in the selection'
+    gui:
+      header: '&2%player%s lands'
+      itemname: '&d%name%'
+      lore:
+        - '&aName: &f%name%'
+        - ''
+        - '&aReal Coords: &f%realx%&c/&f%realz%'
+        - ''
+        - '&aMembers: &f%members%'
+        - ''
+        - '%flags%'
+      flagformat: '&a%flagname%: &8(&fFriends: &a%friend% &fAll: &a%all%&8)'
+      multiManage: '&7Manage selected lands'
+    chat:
+      previous: '&8[&7Previous&8]'
+      next: '&8[&7Next&8]'
+      segment: '&eName: &c%landname% &eMembers: &c%members%'
+    noPlayer: '&7Could not find following player&8: &c%player%'
+  Regenerate:
+    notOwn: '&7You do not own this chunk. You cannot regenerate a free land!'
+    success: '&7Regenerating land &c%land% &7successful'
+    abort: '&7Aborted regeneration for land &c%land%'
+    notEnoughMoney: '&7You dont have enough money to regenerate the land &c%name% &7&o(Cost&8&o: &c&o%cost%&7&o)'
+    confirmation: '&7Regeneration cost &c%cost%'
+  Unclaim:
+    notOwn: '&7Nem a sajátod ennek a darabnak. A tulajdonosa &c%owner%'
+    notOwnFreeLand: '&7Nem a sajátod ennek a darabnak'
+    success: '&7Sikeresen mentesítetted &c%chunk%&7 darabot &c%world%&7 világban &c%money% &7és kaptál vissza'
+    confirm: '&cConfirm unclaim of land %land%'
+  UnclaimAll:
+    invalidWorld: '&cThe entered world does not exist!'
+    notOwnFreeLand: '&cYou do not own any land!'
+    success: '&7You successfully unclaimed %amount% chunk(s) &7in world &c%world% &7and got &c%money% &7back'
+    confirm: '&cConfirm unclaim of your lands in all worlds'
+  Listfriends:
+    invalidWorld: '&cThe entered world does not exist!'
+    invalidGeneral: '&cThe entered coordinates are invalid!'
+    freeLand: '&cAn unclaimed chunk doesnt have friends!'
+    friends: '&aFriends: %friends%'
+    noFriends: '&cThis land doesnt have any friends'
+  Addfriend:
+    notOwn: '&7Nem a sajátod ennek a darabnak. A tulajdonosa &c%owner%'
+    noPlayer: '&7Nem található a következő játékos&8: &c%player%'
+    success: '&7Sikeresen hozzáadva &c%player% &7ehhez a földhöz'
+    alreadyOwn: '&7A tulajdonos tagként nem adható hozzá'
+  Unfriend:
+    notOwn: '&7Nem a sajátod ennek a darabnak. A tulajdonosa &c%owner%'
+    noPlayer: '&7Nem találhatók a következő játékosok&8: &c%players%'
+    success: '&7Sikeresen eltávolítottad &c%players% &7erről a földről'
+  AddfriendAll:
+    noPlayer: '&7Nem találhatók a következő játékosok&8: &c%players%'
+    success: '&7Sikeresen hozzáadva &c%players% &7minden &c%count% &7saját tulajdonú földhöz'
+    alreadyOwn: '&7A tulajdonos tagként nem adható hozzá'
+  UnfriendAll:
+    noPlayer: '&7Nem találhatók a következő játékosok&8: &c%players%'
+    success: '&7Sikeresen eltávolítva &c%players% &7minden &c%count% &7saját tulajdonú földhöz'
+    noFriend: '&c%player% &7nem barátod bármelyik földeden'
+  ListLands:
+    noLands: '&7You do not own any land'
+    gui:
+      header: '&2%player%s lands'
+      itemname: '&d%name%'
+      lore:
+        - '&aName: &f%name%'
+        - ''
+        - '&aReal Coords: &f%realx%&c/&f%realz%'
+        - ''
+        - '&aMembers: &f%members%'
+        - ''
+        - '%flags%'
+      flagformat: '&a%flagname%: &8(&fFriends: &a%friend% &fAll: &a%all%&8)'
+      manageAll: '&7Manage all lands'
+    chat:
+      previous: '&8[&7Previous&8]'
+      next: '&8[&7Next&8]'
+      segment: '&eName: &c%landname% &eMembers: &c%members%'
+    noPlayer: '&7Could not find following player&8: &c%player%'
+  LandMap:
+    disabled: '&7A földtérkép &cletiltva'
+    header: '&e&m==&r&6&c&lFöld&r&e&m=='
+    yours: 'Tiéd'
+    friends: 'Barátok'
+    others: 'Mások'
+  Clear:
+    noPlayer: '&7Could not find following players&8: &c%players%'
+    gui:
+      title: "Clear menu"
+      clearcurrentland:
+        name: "Clear current land"
+        desc: "Only clears the current land|you are standing inside"
+        confirm: "Unclaim this land?"
+        abort: "&cUnclaim action aborted!"
+        success: "&7Unclaimed %land% successfully"
+      clearplayer:
+        name: "Clear player"
+        desc: "Clears all lands of the player,|who owns the land|you are currently|standing in"
+        confirm: "Unclaim player?"
+        abort: "&cUnclaim action aborted!"
+        success: '&7Successfully cleared &c%count% &7lands from player &c%player%'
+      clearworld:
+        name: "Clear the entire world"
+        desc: "Clears all lands in the world|you are currently in!||BE CAREFUL!"
+        confirm: "Unclaim all lands in %world%?"
+        abort: "&cUnclaim action aborted!"
+        success: '&7Successfully cleared &c%count% &7lands in world &c%world%'
+  ClearInactive:
+    info: '&7Clearing all lands of players inactive for more than &c%inactivity% &7days...'
+    success: '&7Successfully cleared &c%players% &7players (&c%lands% &7lands), inactive for more than &c%inactivity% &7days'
+  Item:
+    noPlayer: '&7Nem találhatók a következő játékosok&8: &c%players%'
+  Manage:
+    info:
+      title: '&aInformation'
+      description:
+        - 'Land: %land%'
+    friends:
+      title: '&aFriends'
+      description:
+        - 'Click in this row to manage the permission of friends'
+    everyone:
+      title: '&aEveryone'
+      description:
+        - 'Click in this row to manage the permission for everyone'
+    allow: '&aAllow'
+    deny: '&cDeny'
+    prevArrow: '&aPrevious page'
+    nextArrow: '&aNext page'
+    all:
+      header: '&cMinden föld&8 &7kezelése'
+    multi:
+      header: '&7Managing&8 &cselected lands'
+    notOwn: '&7Nem a sajátod ennek a darabnak. A tulajdonosa &c%owner%'
+    notOwnFreeLand: '&7Nem a sajátod ennek a darabnak'
+    header: '&7Kezelés&8: &c%info%'
+    invalidArguments: '&7Érvénytelen argumentum'
+    AllowDamage-animals:
+      title: '&cAllow damaging animals'
+      description:
+        - ' &7Toggle the ability for players to'
+        - ' &7hit mobs in this chunk'
+    AllowRide:
+      title: '&cAllow riding mobs'
+      description:
+        - ' &7Toggle the ability for players to'
+        - ' &7ride entities in this chunk'
+    AllowFrosted-ice-form:
+      title: '&cAllow ice boots'
+      description:
+        - ' &7Toggle the ability for players to'
+        - ' &7to use ice boots in this chunk'
+    AllowBlock-trampling:
+      title: '&cAllow trampling blocks'
+      description:
+        - ' &7Toggle the ability for players to'
+        - ' &7trample farmland in this chunk'
+    AllowPotion-splash:
+      title: '&cAllow splashing potions'
+      description:
+        - ' &7Toggle the ability for players to'
+        - ' &7throw splash potions in this chunk'
+    AllowPistons:
+      title: '&cAllow pistons'
+      description:
+        - ' &7Toggle the ability for players to'
+        - ' &7use pistons in this chunk'
+    AllowBuild:
+      title: '&cÉpítkezés engedélyezése'
+      description:
+        - ' &7Megváltoztatja a játékosok képességét, hogy'
+        - ' &7építsen ebben a darabban'
+        - ' &7Állapot&8: &c%var%'
+    AllowInteract:
+      title: '&cInterakció engedélyezés'
+      description:
+        - ' &7Megváltoztatja a játékosok képességét'
+        - ' &7kölcsönhatásba léphet objektumokkal (pl. redstone contraptions)'
+        - ' &7Állapot&8: &c%var%'
+    AllowChest-access:
+      title: '&cLáda engedélyezés'
+      description:
+        - ' &7Megváltoztatja a játékosok képességét'
+        - ' &7hozzáférjen mindenféle konténerhez'
+        - ' &7Állapot&8: &c%var%'
+    AllowCreeper-explosion:
+      title: '&cCreeper robbanás engedélyezés'
+      description:
+        - ' &7Megváltoztatja a creeperek képességét'
+        - ' &7törjön blokkokat'
+        - ' &7Állapot&8: &c%var%'
+    AllowPvp:
+      title: '&cPvp engedélyezés'
+      description:
+        - ' &7Megváltoztatja a játékosok képességét'
+        - ' &7üssön más játékost'
+        - ' &7Állapot&8: &c%var%'
+    AllowSpread-flags:
+      title: '&cSpread flag values'
+      description:
+        - ' &7Spread flag values'
+        - ' &7over selected lands'
+    AllowSpread-mobs:
+      title: '&cSpread mob spawn ability'
+      description:
+        - ' &7Spread mob spawn ability'
+        - ' &7over selected lands'
+    AllowSpread-friends:
+      title: '&cSpread friends'
+      description:
+        - ' &7Spread friends over'
+        - ' &7selected lands'
+    AllowMob-spawning:
+      title: '&cSzörny idézés kezelés'
+      description:
+        - ' &7Megváltoztatja a szörnyek képességét'
+        - ' &7a földön belül jöjjenek létre'
+      toggleItem:
+        title: 'Idézés %mob%'
+        description:
+          - 'Idézés %mob%: %value%'
+        deny: 'deny'
+        allow: 'allow'
+    SetGreet:
+      title: '&cÜdvözlő üzenet'
+      description:
+        - ' &7Beállít egy üdvözlő üzenetet erre a darabra'
+        - ' &7Üzenet&8: &c%var%'
+      clickMsg: '&7Kattintással új üdvözlő üzenetet állíthatsz be'
+      successful: '&7Üdvözlő üzenet beállítva %msg%'
+    SetFarewell:
+      title: '&cElhagyó üzenet'
+      description:
+        - ' &7Beállít egy elhagyó üzenetet erre a darabra'
+        - ' &7Üzenet&8: &c%var%'
+      clickMsg: '&7Kattints az új elhagyó üzenet beállításához'
+      successful: '&7Az elhagyó üzenet beállítva %msg%'
+    ManageFriends:
+      title: '&cBarátok kezelése'
+      description:
+        - ' &7A barátaidat kezelheted ebben a darabban'
+      friendSegment:
+        - ' &7Utoljára látva&8: &c%seen%'
+        - ' &7&oKattints a törléshez'
+      unfriend: '&7A játékos &c%player%&7 mostantól nem a barátod'
+    Unclaim:
+      title: '&cVisszaigénylés'
+      description:
+        - '&7Kattints a visszaigényléshez ebben a darabban!'
+      confirmationTitle: '&aA föld %land% visszaigénylése'
+    Regenerate:
+      title: '&cRegneration'
+      description:
+        - ' &7Regenerate your land'
+        - ' &7Cost&8: &c%regencost%'
+      confirmation: '&7Regeneration cost &c%cost%'
+  Help:
+    header: '&f&lLand&c&lLord'
+    admins:
+      - '&cEz egy olyan karakterlánc, amely csak az engedélyezett felhasználó számára jelenik meg landlord.admin.help'
+      - '&cEz egy második sor'
+    players:
+      - '&c/land &8- &7Parancsok megtekintése'
+      - '&c/land claim &8- &7Beállítsa azt a darabot, amelyben állsz'
+      - '&c/land multiclaim <mode> <radius> &8- &7Claims multiple lands at once'
+      - '&c/land unclaim &8- &7Visszaigényli a darabot, amelyben állsz'
+      - '&c/land multiunclaim <mode> <radius> &8- &7Unclaims multiple lands at once'
+      - '&c/land addfriend <player> &8- &7Egy játékos hozzáadása barátként a földhöz'
+      - '&c/land unfriend <player> &8- &7Eltávolít egy játékos barátot a földről'
+      - '&c/land multiaddfriend <mode> <radius> <player> &8- &7Add a player as a friend to multiple lands at once'
+      - '&c/land multiunfriend <mode> <radius> <player> &8- &7Remove a player as a friend from multiple lands at once'
+      - '&c/land friendall <player> &8- &7Hozzáadd egy barátot a jelenlegi tulajdonban lévő földet'
+      - '&c/land unfriendall <player> &8- &7Eltávolít egy játékost, mint barátot az összes jelenlegi tulajdonú földedre'
+      - '&c/land friends &8- &7Megtekinti a jelenleg tartózkodó föld barátait'
+      - '&c/land manage &8- &7Kezeli a darabot, amelyben állsz'
+      - '&c/land multimanage <mode> <radius> &8- &7Manage multiple lands at once'
+      - '&c/land manageall &8- &7Manage all of your currently owned lands'
+      - '&c/land list &8- &7Felsorolja a tulajdonosi földjét'
+      - '&c/land multilist <mode> <radius> &8- &7List multiple lands at once'
+      - '&c/land info &8- &7Megtekinti az általános tájékozódási adatokat a földről, ahol állsz'
+      - '&c/land map &8- &7Kapcsolja a földi térképet'
+      - '&c/land shop &8- &7Opens the claim shop'
+      - '&c/land sethome &8- &7Places your home into one of your lands'
+      - '&c/land home &8- &7Teleports you to your home'
+      - '&c/land borders &8- &7Toggles the border display'
+      - '&c/land item &8- &7Gives you the magic management item (nobody uses it tho)'
+      - '&c/land advertise &8- &7Advertise your land for sale'
+      - '&c/land removeadvertise &8- &7Remove your land from advertisement'
+    previous: '&8[&7Előző&8]'
+    next: '&8[&7Következő&8]'
+  Reload:
+    success: '&aSikeresen újratöltve a landlord'
+  Claims:
+    message: '&aIgények: %regions%/%claims%'
+    noClaims: '&eElőször is meg kell vásárolnod az igényeket. Kattints ide a bolt megnyitásához'
+    disabled: '&eEz a funkció jelenleg le van tiltva'
+  SetHome:
+    notOwn: '&7Nem a sajátod ennek a darabnak. A tulajdonosa &c%owner%'
+    success: '&aSikeresen beállítva az otthonod az aktuális helyedre'
+    disabled: '&eEz a funkció jelenleg le van tiltva'
+    removed: '&eAz otthonod eltávolításra került, mert nem kérted ki a megfelelő darabot'
+    nullLand: '&eEzt a földet először meg kell követelned'
+  Home:
+    noHome: '&4Még nincs otthonod. Kattints ide, ha otthont szeretnél beállítani az aktuális tartózkodási helyedre'
+    dontMove: '&cEz a parancs végrehajtódik %time% másodperen belül. Ne mozogj!'
+    youMoved: '&cElmozdultál! A teleportálás megszakadt'
+    countdown: '&bNe mozogj! &6-- &4&l%countdown% &6-- &bNe mozogj!'
+    notEnoughMoney: '&7Nincs elég pénzed a teleportáláshoz! (Ára&8&o: &c&o%cost%&7&o)'
+    costing: '&aSzámlázni kellett a %cost% az otthoni teleportáláshoz'
+    welcomeHome: '&aÜdvözöllek %player% otthonában!'
+    disabled: '&eEz a funkció jelenleg le van tiltva'
+    otherNoHome: '&4Ennek a játékosnak %player% nincs otthona!'
+  GiveClaims:
+    noPlayer: '&eNincs ilyen nevű játékos'
+    success: '&aYou received %amount% claims!'
+  Advertise:
+    notOwnFreeLand: '&7Nem a sajátod ennek a darabnak'
+    notOwn: '&7Nem a sajátod ennek a darabnak. A tulajdonosa &c%owner%'
+    success: '&eMost kínál %landname% %price% pénzért'
+  RemoveAdvertise:
+    success: '&aSikeresen eltávolították a hirdetést a(z) %landname% földről'
+    noAdvertise: '%eNincs reklám a földön %landname%'
+  Borders:
+    activated: '&aSikeresen aktiváltad a határvonalat! Kattints a letiltáshoz'
+    deactivated: '&eLetiltott határkijelző'
+  AdminTp:
+    noPlayer: '&eNem található %player% játékos'
+    noLands: '&ea játékos %player% nem rendelkezik semmilyen földdel!'
+    guiHeader: 'Földek %player% játékosnál'
+  AdminClaim:
+    noPlayer: '&eNo player with the name %player% found!'
+    alreadyOwned: '&eThe land %land% is already owned!'
+    success: '&aSuccess! The land %land% is now owned by %name%!'
+Alerts:
+  defaultGreeting: '&7Beléptél %owner% földjére'
+  defaultFarewell: '&7Elhagytad %owner% földjét'
+  tresholdNotReached: '&cNem engedélyezett itt építeni. %x% saját földöd van!'
+Confirmation:
+  accept: '&bElfogad!'
+  decline: '&eElutasít!'
+Shop:
+  title: 'Claims Shop'
+  notEnoughMoney: '&7You dont have enough money buy %number% claims &7&o(Cost&8&o: &c&o%cost%&7&o)'
+  successBuy: '&aYou successfully bought %number% claims for %cost%'
+  successSell: '&aYou successfully sold %number% claims for %cost%'
+  abort: '&cYou aborted the transaction!'
+  gui:
+    lands:
+      name: '&aLands'
+      lore:
+        - '&fIn this row you can see'
+        - '&fhow many lands you own'
+        - ''
+        - '&fYou own &e%amount% &flands!'
+    claims:
+      name: '&aClaims'
+      lore:
+        - '&fAmount of claims you will'
+        - '&fown after the transaction.'
+        - ''
+        - '&fYou will own &e%amount% &fclaims!'
+        - ''
+        - '&fYou are allowed to buy up to'
+        - '&e%max% &fclaims!'
+    decrease1: '&c-1'
+    decrease5: '&c-5'
+    decrease10: '&c-10'
+    increase1: '&a+1'
+    increase5: '&a+5'
+    increase10: '&a+10'
+
+    confirm:
+      name: '&aConfirm'
+      lore:
+        - '&fClaims: %delta%'
+        - '&fPrice: %price%'
+    error:
+      name: '&cError!'
+      lore:
+        - '&cYou dont have enough money!'
+        - '&cCost: %cost%'
+        - '&cOwned: %own%'
+    abort: '&cAbort'
+
+Integrations:
+  Towny:
+    TownyPresent: '&cThere already is a towny region present!'
+    LLPresent: '&cThere already is a landlord region present!'
+version: 26

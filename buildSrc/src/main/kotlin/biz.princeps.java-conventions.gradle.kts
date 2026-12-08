@@ -51,4 +51,8 @@ tasks {
             events("passed", "skipped", "failed")
         }
     }
+    compileJava {
+        options.encoding = "UTF-8"
+        options.compilerArgs.add("-Xlint:deprecation")
+    }
 }
