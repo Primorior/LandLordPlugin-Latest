@@ -248,7 +248,7 @@ public class MobsManager implements IMobManager {
 
         @Override
         public String getNiceName() {
-            String s = type.getName();
+            String s = type.getKey().getKey();
             StringBuilder sb = new StringBuilder();
             sb.append(Character.toUpperCase(s.charAt(0)));
             for (int i = 1; i < s.length(); i++) {
@@ -265,7 +265,7 @@ public class MobsManager implements IMobManager {
 
         @Override
         public String getName() {
-            return type.getName().toUpperCase();
+            return type.getKey().getKey().toUpperCase();
         }
     }
 

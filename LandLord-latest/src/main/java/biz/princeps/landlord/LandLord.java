@@ -112,7 +112,7 @@ public class LandLord extends ALandLord {
                     "use LandLord. Maybe adequate WorldEdit plugin missing?");
             return false;
         } else {
-            String worldGuardVersion = getWorldGuard().getDescription().getVersion();
+            String worldGuardVersion = getWorldGuard().getPluginMeta().getVersion();
             if (worldGuardVersion.charAt(0) < '7') {
                 haltPlugin("Invalid WorldGuard Version found. LandLord requires WG 7.0.0+ ! You have WG " + worldGuardVersion);
                 return false;

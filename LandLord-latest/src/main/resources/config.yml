@@ -646,7 +646,7 @@ Manage:
       everyone: false
   build:
     enable: true
-    item: GRASS
+    item: GRASS_BLOCK
     default:
       friends: true
       everyone: false

@@ -12,7 +12,6 @@ dependencies {
     compileOnly("me.clip:placeholderapi:2.11.5")
     compileOnly("com.palmergames.bukkit.towny:towny:0.100.3.0")
     compileOnly("net.luckperms:api:5.4")
-    compileOnly("com.mojang:authlib:1.5.25")
 }
 
 description = "LandLord-core"

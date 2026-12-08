@@ -328,7 +328,7 @@ public class Landlordbase extends MainCommand {
         @Override
         public void onCommand(Properties properties, Arguments arguments) {
             String msg = plugin.getLangManager().getTag() + " &aLandLord version: &7%version%"
-                    .replace("%version%", plugin.getDescription().getVersion());
+                    .replace("%version%", plugin.getPluginMeta().getVersion());
             properties.sendMessage(ChatColor.translateAlternateColorCodes('&', msg));
         }
     }
