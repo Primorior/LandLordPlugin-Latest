@@ -134,7 +134,7 @@ public abstract class ALandLord extends JavaPlugin implements ILandLord, Listene
      */
     protected void haltPlugin(String warning) {
         getLogger().warning(warning);
-        this.getPluginLoader().disablePlugin(this);
+        getServer().getPluginManager().disablePlugin(this);
     }
 
     @Deprecated

@@ -18,7 +18,7 @@ subprojects {
 
 tasks {
     register<RunServer>("runLatest") {
-        minecraftVersion("1.21.4")
+        minecraftVersion("26.3")
         pluginJars(*project(":LandLord-latest").getTasksByName("shadowJar", false).map { (it as Jar).archiveFile }
             .toTypedArray())
         downloadPlugins {
