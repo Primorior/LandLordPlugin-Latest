@@ -85,23 +85,26 @@ public abstract class ALandLord extends JavaPlugin implements ILandLord, Listene
 
     @Override
     public void onDisable() {
-
-        getLogger().info("Cancelling remaining tasks...");
-        int clearedTasks = multiTaskManager.clear();
-        getLogger().info(clearedTasks + " tasks have been cancelled!");
-
-        getLogger().info("Clearing all maps...");
-        if (mapManager != null) {
-            mapManager.removeAllMaps();
+        if (multiTaskManager != null) {
+            getLogger().info("Cancelling remaining tasks...");
+            int clearedTasks = multiTaskManager.clear();
+            getLogger().info(clearedTasks + " tasks have been cancelled!");
         }
-        getLogger().info("All maps have been cleared!");
 
-        getLogger().info("Saving player data...");
         if (lPlayerManager != null) {
-            getPlayerManager().saveAllOnlineSync();
+            getLogger().info("Saving player data...");
+            lPlayerManager.saveAllOnlineSync();
+            getLogger().info("Player data has been saved!");
         }
-        getLogger().info("Player data has been saved!");
+
+        if (mapManager != null) {
+            getLogger().info("Clearing all maps...");
+            mapManager.removeAllMaps();
+            getLogger().info("All maps have been cleared!");
+        }
     }
+
+
 
     /**
      * Checks if shared dependencies (vault) are available

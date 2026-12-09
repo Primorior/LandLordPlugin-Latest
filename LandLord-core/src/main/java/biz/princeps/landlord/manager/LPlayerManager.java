@@ -12,10 +12,10 @@ import org.bukkit.permissions.PermissionAttachmentInfo;
 
 import java.time.Duration;
 import java.time.LocalDateTime;
-import java.util.HashMap;
 import java.util.Map;
 import java.util.Set;
 import java.util.UUID;
+import java.util.concurrent.ConcurrentHashMap;
 import java.util.function.Consumer;
 
 /**
@@ -27,15 +27,16 @@ public class LPlayerManager implements IPlayerManager {
 
     private final Map<UUID, IPlayer> players;
 
+
     private final ILandLord plugin;
     private final IStorage stor;
 
 
     public LPlayerManager(ILandLord plugin) {
-        this.players = new HashMap<>();
+        this.players = new ConcurrentHashMap<>();
         this.plugin = plugin;
 
-        if (plugin.getConfig().getString("DatabaseType").equalsIgnoreCase("MySQL")) {
+        if ("MySQL".equalsIgnoreCase(plugin.getConfig().getString("DatabaseType", "FlatFile"))) {
             this.stor = new SQLStorage(plugin);
         } else {
             this.stor = new FlatFileStorage(plugin);
@@ -44,13 +45,13 @@ public class LPlayerManager implements IPlayerManager {
     }
 
     @Override
-    public synchronized void add(IPlayer lPlayer) {
+    public void add(IPlayer lPlayer) {
         this.players.put(lPlayer.getUuid(), lPlayer);
     }
 
 
     @Override
-    public synchronized void save(IPlayer lp, boolean b) {
+    public void save(IPlayer lp, boolean b) {
         this.stor.savePlayer(lp, b);
     }
 
@@ -192,9 +193,13 @@ public class LPlayerManager implements IPlayerManager {
                 if (perm.getValue()) {
                     String s = perm.getPermission();
                     if (s.startsWith("landlord.limit.")) {
-                        int value = Integer.parseInt(s.substring(s.lastIndexOf('.') + 1));
-                        if (value > highestAllowedLandCount) {
-                            highestAllowedLandCount = value;
+                        try {
+                            int value = Integer.parseInt(s.substring(s.lastIndexOf('.') + 1));
+                            if (value > highestAllowedLandCount) {
+                                highestAllowedLandCount = value;
+                            }
+                        } catch (NumberFormatException ignored) {
+                            // Non-numeric suffix such as "landlord.limit.unlimited" is not a limit
                         }
                     }
                 }

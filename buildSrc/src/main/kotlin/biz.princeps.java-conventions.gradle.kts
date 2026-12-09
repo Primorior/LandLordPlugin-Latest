@@ -1,7 +1,6 @@
 plugins {
     java
     `java-library`
-    `maven-publish`
 }
 
 version = rootProject.version
@@ -21,8 +20,6 @@ repositories {
     maven { url = uri("https://repo.extendedclip.com/content/repositories/placeholderapi/") }
     // nbteditor & bungeecord-chat
     maven { url = uri("https://repo.codemc.org/repository/maven-public/") }
-    // EldoUtilitites & Landlord
-    maven { url = uri("https://eldonexus.de/repository/maven-public/") }
     // Authlib
     maven { url = uri("https://papermc.io/repo/repository/maven-releases/") }
 }
@@ -38,21 +35,14 @@ allprojects {
 }
 
 tasks {
-    publish {
-        dependsOn(build)
-    }
-
     compileJava {
         options.encoding = "UTF-8"
+        options.compilerArgs.add("-Xlint:deprecation")
     }
     test {
         useJUnitPlatform()
         testLogging {
             events("passed", "skipped", "failed")
         }
-    }
-    compileJava {
-        options.encoding = "UTF-8"
-        options.compilerArgs.add("-Xlint:deprecation")
     }
 }
