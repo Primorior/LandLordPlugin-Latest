@@ -16,7 +16,6 @@ import biz.princeps.landlord.api.IVaultManager;
 import biz.princeps.landlord.api.IWorldGuardManager;
 import biz.princeps.landlord.api.Options;
 import biz.princeps.landlord.commands.Landlordbase;
-import biz.princeps.landlord.integrations.LLLuckPerms;
 import biz.princeps.landlord.integrations.Towny;
 import biz.princeps.landlord.listener.JoinListener;
 import biz.princeps.landlord.listener.LandChangeListener;
@@ -257,9 +256,6 @@ public abstract class ALandLord extends JavaPlugin implements ILandLord, Listene
         }
         if (getServer().getPluginManager().isPluginEnabled("Towny")) {
             new Towny(this);
-        }
-        if (getServer().getPluginManager().isPluginEnabled("LuckPerms")) {
-            new LLLuckPerms(this);
         }
 
     }

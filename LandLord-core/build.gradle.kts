@@ -11,7 +11,6 @@ dependencies {
     compileOnly("com.github.MilkBowl:VaultAPI:1.7.1")
     compileOnly("me.clip:placeholderapi:2.11.5")
     compileOnly("com.palmergames.bukkit.towny:towny:0.100.3.0")
-    compileOnly("net.luckperms:api:5.4")
 }
 
 description = "LandLord-core"
