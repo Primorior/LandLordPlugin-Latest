@@ -1,8 +1,9 @@
 LandLord (Community Fork)
  
-Fork notice: This is a community-maintained fork of LandlordPlugin/LandLord. The original project has been inactive for a long time, but servers still depend on it — including my own. I maintain this fork to keep LandLord alive on modern Minecraft versions. It is not affiliated with the original authors.
+Fork notice: This is a community-maintained fork of LandlordPlugin/LandLord. The original project has been inactive, but my own server relies on it. I maintain this fork to keep LandLord alive on modern Minecraft versions. It is not affiliated with the original authors.
 
-What this fork changes
+What this fork changes: 
+
 Updated for modern Minecraft (26.x) — compiles against the Paper 26.3 API
 Modern build stack: Gradle 9.1, Java 25, GradleUp Shadow plugin
 Removed the legacy 1.12 module — this fork only supports modern versions (1.13+ era APIs and up, target 26.x)
