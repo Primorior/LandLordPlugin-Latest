@@ -2,35 +2,14 @@ plugins {
     id("biz.princeps.library-conventions")
 }
 
+repositories {
+    maven("https://repo.papermc.io/repository/maven-public/") {
+        name = "papermc"
+    }
+}
+
 dependencies {
-    compileOnly("org.spigotmc:spigot-api:1.12.2-R0.1-SNAPSHOT")
+    compileOnly("io.papermc.paper:paper-api:26.3.build.273-stable")
 }
 
 description = "LandLord-api"
-
-publishData {
-    useEldoNexusRepos()
-    publishComponent("java")
-}
-
-publishing {
-    publications {
-        create<MavenPublication>("maven") {
-            publishData.configurePublication(this)
-        }
-    }
-
-    repositories {
-        maven {
-            name = "EldoNexus"
-            url = uri(publishData.getRepository())
-
-            authentication {
-                credentials(PasswordCredentials::class) {
-                    username = System.getenv("NEXUS_USERNAME")
-                    password = System.getenv("NEXUS_PASSWORD")
-                }
-            }
-        }
-    }
-}

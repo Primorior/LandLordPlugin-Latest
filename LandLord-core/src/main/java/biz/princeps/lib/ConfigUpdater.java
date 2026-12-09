@@ -1,9 +1,5 @@
 package biz.princeps.lib;
 
-import de.eldoria.eldoutilities.core.EldoUtilities;
-import org.bukkit.configuration.InvalidConfigurationException;
-import org.bukkit.configuration.file.YamlConfiguration;
-
 import java.io.File;
 import java.io.IOException;
 import java.util.ArrayList;
@@ -11,6 +7,10 @@ import java.util.Arrays;
 import java.util.List;
 import java.util.Set;
 import java.util.logging.Level;
+
+import org.bukkit.Bukkit;
+import org.bukkit.configuration.InvalidConfigurationException;
+import org.bukkit.configuration.file.YamlConfiguration;
 
 public class ConfigUpdater {
 
@@ -43,8 +43,7 @@ public class ConfigUpdater {
 
         Set<String> keys = config.getKeys(true);
 
-        EldoUtilities.logger().log(Level.INFO, Arrays.toString(keys.toArray()));
-
+        Bukkit.getLogger().log(Level.INFO, Arrays.toString(keys.toArray()));
         return entryList;
     }
 

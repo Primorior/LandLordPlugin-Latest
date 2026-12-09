@@ -1,7 +1,7 @@
 package biz.princeps.lib.item;
 
 import biz.princeps.lib.PrincepsLib;
-import de.eldoria.eldoutilities.core.EldoUtilities;
+import org.bukkit.Bukkit;
 import org.bukkit.Material;
 import org.bukkit.inventory.ItemStack;
 
@@ -12,9 +12,7 @@ import java.util.logging.Level;
 
 /**
  * Project: PrincepsLib
- * Author: Alex D. (SpatiumPrinceps)
- * <p>
- * Date: 11/7/17 11:48 AM
+ * Original Author: Alex D. (SpatiumPrinceps)
  */
 public class ItemManager {
 
@@ -29,7 +27,7 @@ public class ItemManager {
         try {
             Material material = Material.valueOf(string.toUpperCase());
             return new ItemStack(material);
-        } catch (NumberFormatException ex) {
+        } catch (IllegalArgumentException ex) {
             return null;
         }
     }
@@ -46,7 +44,7 @@ public class ItemManager {
 
             return (AbstractItem) aClass.getConstructors()[0].newInstance();
         } catch (InstantiationException | InvocationTargetException | IllegalAccessException e) {
-            EldoUtilities.logger().log(Level.WARNING, "Custom item must implement empty constructor: " + e);
+            Bukkit.getLogger().log(Level.WARNING, "Custom item must implement empty constructor: " + e);
         }
         return null;
     }

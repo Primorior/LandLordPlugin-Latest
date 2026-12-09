@@ -5,39 +5,11 @@ plugins {
 dependencies {
     api(project(":LandLord-api"))
     implementation("com.zaxxer:HikariCP:5.0.1")
-    implementation("de.eldoria:eldo-util:1.14.4")
     implementation("io.papermc:paperlib:1.0.8")
-    compileOnly("io.papermc.paper:paper-api:26.3.build.+")
+    compileOnly("io.papermc.paper:paper-api:26.3.build.273-stable")
     compileOnly("com.github.MilkBowl:VaultAPI:1.7.1")
     compileOnly("me.clip:placeholderapi:2.11.5")
     compileOnly("com.palmergames.bukkit.towny:towny:0.100.3.0")
 }
 
 description = "LandLord-core"
-
-publishData {
-    useEldoNexusRepos()
-    publishComponent("java")
-}
-
-publishing {
-    publications {
-        create<MavenPublication>("maven") {
-            publishData.configurePublication(this)
-        }
-    }
-
-    repositories {
-        maven {
-            name = "EldoNexus"
-            url = uri(publishData.getRepository())
-
-            authentication {
-                credentials(PasswordCredentials::class) {
-                    username = System.getenv("NEXUS_USERNAME")
-                    password = System.getenv("NEXUS_PASSWORD")
-                }
-            }
-        }
-    }
-}

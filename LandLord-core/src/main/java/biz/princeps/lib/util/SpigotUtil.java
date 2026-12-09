@@ -1,6 +1,5 @@
 package biz.princeps.lib.util;
 
-import de.eldoria.eldoutilities.core.EldoUtilities;
 import org.bukkit.Bukkit;
 import org.bukkit.Location;
 
@@ -32,7 +31,7 @@ public class SpigotUtil {
         if (loc == null)
             return "";
         if (loc.getWorld() == null || loc.getWorld().getName() == null) {
-            EldoUtilities.logger().log(Level.WARNING, "Something is wrong with your world!");
+            Bukkit.getLogger().log(Level.WARNING, "Something is wrong with your world!");
             return "";
         }
         String world = loc.getWorld().getName();

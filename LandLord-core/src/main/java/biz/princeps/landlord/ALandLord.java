@@ -34,8 +34,6 @@ import biz.princeps.landlord.placeholderapi.LLExpansion;
 import biz.princeps.landlord.placeholderapi.LLFeatherBoard;
 import biz.princeps.lib.PrincepsLib;
 import biz.princeps.lib.manager.ConfirmationManager;
-import de.eldoria.eldoutilities.bstats.EldoMetrics;
-import de.eldoria.eldoutilities.core.EldoUtilities;
 import net.milkbowl.vault.economy.Economy;
 import org.bukkit.World;
 import org.bukkit.entity.Player;
@@ -67,15 +65,9 @@ public abstract class ALandLord extends JavaPlugin implements ILandLord, Listene
     protected IMultiTaskManager multiTaskManager;
     protected IConfigurationManager configurationManager;
 
-    @Override
-    public void onLoad() {
-        EldoUtilities.preWarm(this);
-    }
 
     @Override
     public void onEnable() {
-        EldoUtilities.ignite(this);
-
         Options.setConfig(this.getConfig(), getVault() != null);
         setupPrincepsLib();
 
@@ -88,13 +80,11 @@ public abstract class ALandLord extends JavaPlugin implements ILandLord, Listene
         setupListeners();
         setupPlayers();
         setupMultiTaskManager();
-        setupMetrics();
         postloadPrincepsLib();
     }
 
     @Override
     public void onDisable() {
-        EldoUtilities.shutdown();
 
         getLogger().info("Cancelling remaining tasks...");
         int clearedTasks = multiTaskManager.clear();
@@ -280,17 +270,6 @@ public abstract class ALandLord extends JavaPlugin implements ILandLord, Listene
     private void setupMultiTaskManager() {
         this.multiTaskManager = new MultiTaskManager(this);
         multiTaskManager.initTask();
-    }
-
-    /**
-     * Register bStats metrics https://bstats.org/plugin/bukkit/Landlord
-     */
-    private void setupMetrics() {
-        EldoMetrics metrics = new EldoMetrics(this, 2322);
-        if (metrics.isEnabled()) {
-            getLogger().info("§2Metrics enabled. Thank you :3");
-        }
-        //TODO maybe add some interesting statistics
     }
 
     private Economy getVault() {

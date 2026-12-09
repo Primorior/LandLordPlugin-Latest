@@ -1,20 +1,12 @@
-import de.chojo.PublishData
 import xyz.jpenilla.runpaper.task.RunServer
 
 plugins {
     java
-    id("de.chojo.publishdata") version "1.2.4"
     id("xyz.jpenilla.run-paper") version "2.3.1"
 }
 
 group = "biz.princeps"
 version = "5.1.0-SNAPSHOT"
-
-subprojects {
-    apply {
-        plugin<PublishData>()
-    }
-}
 
 tasks {
     register<RunServer>("runLatest") {
