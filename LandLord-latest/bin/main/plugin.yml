@@ -2,7 +2,7 @@ name: Landlord
 version: "${version}"
 main: biz.princeps.landlord.LandLord
 authors: [ Primorior, SpatiumPrinceps, Aurelien30000, SirYwell, RainbowDashLabs ]
-website: https://www.spigotmc.org/resources/44398/
+website: https://github.com/Primorior/LandLordPlugin-Latest
 depend: [ WorldGuard ]
 softdepend: [ Vault, PlaceholderAPI, MVdWPlaceholderAPI, Towny ]
 api-version: "26.3"
