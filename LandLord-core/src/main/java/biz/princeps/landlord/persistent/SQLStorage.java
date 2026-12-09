@@ -41,7 +41,7 @@ public class SQLStorage extends Datastorage implements IStorage {
             }
 
             if (hasUpgraded)
-                executeAsync("UPDATE version FROM ll_version SET version = ?", CURRENT_VERSION);
+                executeAsync("UPDATE ll_version SET version = ?", CURRENT_VERSION);
         } catch (SQLException e) {
             e.printStackTrace();
             plugin.getLogger().warning("Error while handling upgrade!\nError:" + e.getMessage());
@@ -83,8 +83,7 @@ public class SQLStorage extends Datastorage implements IStorage {
                 "PRIMARY KEY(version)" +
                 ");");
 
-        execute("INSERT INTO ll_version (version) SELECT " + CURRENT_VERSION +
-                " FROM DUAL WHERE NOT EXISTS (SELECT * FROM ll_version)");
+        execute("INSERT INTO ll_version (version) SELECT ? FROM DUAL WHERE NOT EXISTS (SELECT * FROM ll_version)", CURRENT_VERSION);
     }
 
 
@@ -95,8 +94,7 @@ public class SQLStorage extends Datastorage implements IStorage {
 
     @Override
     public IPlayer getPlayer(UUID id) {
-        Triplet triplet = executeQuery("SELECT * FROM ll_players WHERE uuid = '" + id + "'");
-        // plugin.getLogger().log(Level.INFO, "Query: " + "SELECT * FROM ll_players WHERE " + mode.name().toLowerCase() + " = '" +
+        Triplet triplet = executeQuery("SELECT * FROM ll_players WHERE uuid = ?", id.toString());        // plugin.getLogger().log(Level.INFO, "Query: " + "SELECT * FROM ll_players WHERE " + mode.name().toLowerCase() + " = '" +
         //        sanitize(obj.toString()) + "'");
         try {
             ResultSet res = triplet.getResultSet();
@@ -120,10 +118,12 @@ public class SQLStorage extends Datastorage implements IStorage {
 
     @Override
     public void savePlayer(IPlayer lp, boolean async) {
-        Runnable r = () -> execute("REPLACE INTO ll_players (uuid, name, claims, home, lastseen) VALUES ('" + lp.getUuid() + "', '" +
-                lp.getName() + "', " + lp.getClaims() + ", '" +
-                SpigotUtil.exactlocationToString(lp.getHome()) + "', '" +
-                TimeUtil.timeToString(lp.getLastSeen()) + "')");
+        Runnable r = () -> execute("REPLACE INTO ll_players (uuid, name, claims, home, lastseen) VALUES (?, ?, ?, ?, ?)",
+                lp.getUuid().toString(),
+                lp.getName(),
+                lp.getClaims(),
+                SpigotUtil.exactlocationToString(lp.getHome()),
+                TimeUtil.timeToString(lp.getLastSeen()));
         if (async) {
             new BukkitRunnable() {
                 @Override
@@ -135,5 +135,4 @@ public class SQLStorage extends Datastorage implements IStorage {
             r.run();
         }
     }
-
 }

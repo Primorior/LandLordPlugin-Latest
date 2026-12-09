@@ -61,7 +61,7 @@ public class Datastorage {
         new BukkitRunnable() {
             @Override
             public void run() {
-                executeQuery(query, consumer, null);
+                executeQuery(query, consumer, new Object[0]);
             }
         }.runTaskAsynchronously(plugin);
     }
@@ -94,35 +94,38 @@ public class Datastorage {
     }
 
     public void executeUpdate(String query, Object... args) {
-        try (Connection con = getConnection();
-             PreparedStatement st = con.prepareStatement(query)) {
-            evalutePrepStmt(st, args);
-            st.executeUpdate();
-
+        try (Connection con = getConnection()) {
+            if (con == null) return;
+            try (PreparedStatement st = con.prepareStatement(query)) {
+                evalutePrepStmt(st, args);
+                st.executeUpdate();
+            }
         } catch (SQLException e) {
             plugin.getLogger().warning("Error while executing update for query: " + query + "\nError:" + e.getMessage());
         }
     }
 
     public void execute(String query, Object... args) {
-        try (Connection con = getConnection();
-             PreparedStatement st = con.prepareStatement(query)) {
-            evalutePrepStmt(st, args);
-            st.execute();
-
+        try (Connection con = getConnection()) {
+            if (con == null) return;
+            try (PreparedStatement st = con.prepareStatement(query)) {
+                evalutePrepStmt(st, args);
+                st.execute();
+            }
         } catch (SQLException e) {
             plugin.getLogger().warning("Error while executing query: " + query + "\nError:" + e.getMessage());
         }
     }
 
     public void executeQuery(String query, Consumer<ResultSet> consumer, Object... args) {
-        try (Connection con = getConnection();
-             PreparedStatement st = con.prepareStatement(query)) {
-            evalutePrepStmt(st, args);
-            ResultSet res = st.executeQuery();
-            consumer.accept(res);
-            res.close();
-
+        try (Connection con = getConnection()) {
+            if (con == null) return;
+            try (PreparedStatement st = con.prepareStatement(query)) {
+                evalutePrepStmt(st, args);
+                try (ResultSet res = st.executeQuery()) {
+                    consumer.accept(res);
+                }
+            }
         } catch (SQLException e) {
             plugin.getLogger().warning("Error while getting result set for query: " + query + "\nError:" + e.getMessage());
         }
@@ -130,7 +133,10 @@ public class Datastorage {
 
     public Triplet executeQuery(String query, Object... args) {
         Connection con = getConnection();
-        PreparedStatement st;
+        if (con == null) {
+            return null;
+        }
+        PreparedStatement st = null;
         try {
             st = con.prepareStatement(query);
             evalutePrepStmt(st, args);
@@ -138,28 +144,41 @@ public class Datastorage {
             return new Triplet(con, st, res);
         } catch (SQLException e) {
             plugin.getLogger().warning("Error while getting result set for query: " + query + "\nError:" + e.getMessage());
+            try {
+                if (st != null) st.close();
+            } catch (SQLException ignored) {
+            }
+            try {
+                con.close();
+            } catch (SQLException ignored) {
+            }
+            return null;
         }
-        // Connection should be closed via the result set
-        return null;
     }
 
+
     private void evalutePrepStmt(PreparedStatement st, Object... args) throws SQLException {
+        if (args == null) {
+            return;
+        }
         for (int i = 0; i < args.length; i++) {
             Object obj = args[i];
-            if (obj instanceof String)
-                st.setString(i + 1, (String) obj);
-            else if (obj instanceof Integer)
-                st.setInt(i + 1, (int) obj);
-            else if (obj instanceof Double)
-                st.setDouble(i + 1, (double) obj);
-            else if (obj instanceof Float)
-                st.setFloat(i + 1, (float) obj);
-            else if (obj instanceof Boolean)
-                st.setBoolean(i + 1, (boolean) obj);
-            else if (obj instanceof Long)
-                st.setLong(i + 1, (long) obj);
-            else
+            if (obj instanceof String s)
+                st.setString(i + 1, s);
+            else if (obj instanceof Integer in)
+                st.setInt(i + 1, in);
+            else if (obj instanceof Double d)
+                st.setDouble(i + 1, d);
+            else if (obj instanceof Float f)
+                st.setFloat(i + 1, f);
+            else if (obj instanceof Boolean b)
+                st.setBoolean(i + 1, b);
+            else if (obj instanceof Long l)
+                st.setLong(i + 1, l);
+            else if (obj == null)
                 st.setNull(i + 1, Types.VARCHAR);
+            else
+                st.setObject(i + 1, obj);
         }
     }
 
@@ -181,7 +200,15 @@ public class Datastorage {
         public void close() {
             try {
                 res.close();
+            } catch (SQLException e) {
+                e.printStackTrace();
+            }
+            try {
                 pr.close();
+            } catch (SQLException e) {
+                e.printStackTrace();
+            }
+            try {
                 con.close();
             } catch (SQLException e) {
                 e.printStackTrace();
