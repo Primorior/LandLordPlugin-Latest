@@ -94,8 +94,11 @@ public class SQLStorage extends Datastorage implements IStorage {
 
     @Override
     public IPlayer getPlayer(UUID id) {
-        Triplet triplet = executeQuery("SELECT * FROM ll_players WHERE uuid = ?", id.toString());        // plugin.getLogger().log(Level.INFO, "Query: " + "SELECT * FROM ll_players WHERE " + mode.name().toLowerCase() + " = '" +
-        //        sanitize(obj.toString()) + "'");
+        Triplet triplet = executeQuery("SELECT * FROM ll_players WHERE uuid = ?", id.toString());
+        // null on connection failures, otherwise this would throw a NPE instead of a clean "not found"
+        if (triplet == null) {
+            return null;
+        }
         try {
             ResultSet res = triplet.getResultSet();
             if (!res.next()) {

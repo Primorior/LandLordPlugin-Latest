@@ -50,8 +50,10 @@ public class FlatFileStorage implements IStorage {
         consumer.accept(getPlayer(id));
     }
 
+    // synchronized as well: the async autosave writes while main thread code reads (e.g. claim cost checks),
+    // and YamlConfiguration is not thread safe
     @Override
-    public IPlayer getPlayer(UUID id) {
+    public synchronized IPlayer getPlayer(UUID id) {
         ConfigurationSection sec = customConfig.getConfigurationSection(id.toString());
 
         if (sec == null) {

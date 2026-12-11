@@ -16,6 +16,11 @@ public interface IPlayerManager {
 
     void saveAllOnlineSync();
 
+    /**
+     * Shuts the storage backend down, e.g. closing the SQL connection pool. Must be called on plugin disable.
+     */
+    void close();
+
 
     boolean contains(String name);
 

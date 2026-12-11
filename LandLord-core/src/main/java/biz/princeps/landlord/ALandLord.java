@@ -103,6 +103,8 @@ public abstract class ALandLord extends JavaPlugin implements ILandLord, Listene
             getLogger().info("Saving player data...");
             lPlayerManager.saveAllOnlineSync();
             getLogger().info("Player data has been saved!");
+            // close the SQL connection pool, otherwise it leaks on every reload
+            lPlayerManager.close();
         }
 
         if (mapManager != null) {

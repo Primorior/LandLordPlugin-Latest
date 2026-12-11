@@ -71,6 +71,17 @@ public class LPlayerManager implements IPlayerManager {
         }
     }
 
+    /**
+     * Shuts the storage backend down, e.g. closing the SQL connection pool. Must be called on disable,
+     * otherwise the pool leaks on every reload.
+     */
+    @Override
+    public void close() {
+        if (this.stor instanceof SQLStorage) {
+            ((SQLStorage) stor).close();
+        }
+    }
+
     @Override
     public boolean contains(String name) {
         for (IPlayer lPlayer : this.players.values()) {
