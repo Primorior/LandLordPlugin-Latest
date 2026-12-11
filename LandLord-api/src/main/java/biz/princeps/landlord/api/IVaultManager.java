@@ -11,7 +11,12 @@ public interface IVaultManager {
 
     boolean hasBalance(Player player, double amount);
 
-    void take(Player player, double amount);
+    /**
+     * Withdraws the amount from the player's balance.
+     *
+     * @return true when the transaction succeeded
+     */
+    boolean take(Player player, double amount);
 
     void give(UUID uuid, double amount, World world);
 

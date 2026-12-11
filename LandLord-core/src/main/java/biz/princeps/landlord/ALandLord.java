@@ -291,8 +291,8 @@ public abstract class ALandLord extends JavaPlugin implements ILandLord, Listene
             return;
         }
 
-        // interval is configured in minutes
-        long intervalTicks = getConfig().getInt("Autosave.interval", 15) * 60L * 20L;
+        // interval is configured in minutes; clamp to at least 1 so a bad value does not save every tick
+        long intervalTicks = Math.max(1, getConfig().getInt("Autosave.interval", 15)) * 60L * 20L;
         autosaveTaskId = getServer().getScheduler().runTaskTimerAsynchronously(this,
                 () -> lPlayerManager.saveAllOnlineSync(), intervalTicks, intervalTicks).getTaskId();
     }

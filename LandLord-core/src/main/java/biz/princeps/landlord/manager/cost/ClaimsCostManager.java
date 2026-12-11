@@ -32,7 +32,9 @@ public class ClaimsCostManager extends ACostManager {
         if (x < free)
             return 0;
 
-        return strategy.calculate(x);
+        // Some strategies go negative with high land counts (the same problem the land cost manager clamps away);
+        // a negative price here would pay the player instead of charging him
+        return Math.max(0, strategy.calculate(x));
     }
 
     public double calculateCost(int x, int times) {

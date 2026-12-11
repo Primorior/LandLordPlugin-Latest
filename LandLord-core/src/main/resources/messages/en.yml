@@ -381,6 +381,7 @@ Commands:
     notOwnFreeLand: '&7You do not own this chunk'
     notOwn: '&7You do not own this chunk. It is owned by &c%owner%'
     success: '&eYou are now offering %landname% for %price%'
+    invalidPrice: '&cThe price must be a positive number.'
   RemoveAdvertise:
     success: '&aSuccessfully removed advertise from land %landname%'
     noAdvertise: '%eThere is no advertise on land %landname%'

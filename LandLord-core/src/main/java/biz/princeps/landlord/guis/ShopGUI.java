@@ -246,7 +246,10 @@ public class ShopGUI extends AbstractGUI {
                         // defensive: a negative price would hand out money instead of taking it
                         return;
                     }
-                    vault.take(p, cost);
+                    if (!vault.take(p, cost)) {
+                        // the withdrawal failed (e.g. balance dropped), do not hand out the claims
+                        return;
+                    }
                     plugin.getPlayerManager().get(p.getUniqueId()).addClaims(delta);
                     lm.sendMessage(p, lm.getString(p, "Shop.successBuy")
                             .replace("%number%", String.valueOf(delta))

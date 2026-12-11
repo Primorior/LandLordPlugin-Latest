@@ -47,16 +47,18 @@ public class VaultManager implements IVaultManager {
     }
 
     @Override
-    public void take(Player player, double amount) {
+    public boolean take(Player player, double amount) {
+        EconomyResponse response;
         if (playerWorldBased) {
-            check(economy.withdrawPlayer(player, player.getWorld().getName(), amount), "withdraw", player.getName(), amount);
+            response = economy.withdrawPlayer(player, player.getWorld().getName(), amount);
         } else {
             if (defaultBalance) {
-                check(economy.withdrawPlayer(player, amount), "withdraw", player.getName(), amount);
+                response = economy.withdrawPlayer(player, amount);
             } else {
-                check(economy.withdrawPlayer(player, worldBalance, amount), "withdraw", player.getName(), amount);
+                response = economy.withdrawPlayer(player, worldBalance, amount);
             }
         }
+        return check(response, "withdraw", player.getName(), amount);
     }
 
     @Override
@@ -85,11 +87,13 @@ public class VaultManager implements IVaultManager {
         }
     }
 
-    private void check(EconomyResponse response, String operation, String target, double amount) {
+    private boolean check(EconomyResponse response, String operation, String target, double amount) {
         if (response != null && !response.transactionSuccess()) {
             plugin.getLogger().warning(() -> "Economy " + operation + " of " + amount + " for " + target
                     + " failed: " + response.errorMessage);
+            return false;
         }
+        return true;
     }
 
     /**

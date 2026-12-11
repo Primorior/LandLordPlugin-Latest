@@ -189,7 +189,10 @@ public class Claim extends LandlordCommand {
                                 .replace("%chunk%", landName)
                                 .replace("%price%", vault.format(costForBuyer));
 
-                        String originalOwner = plugin.getServer().getOfflinePlayer(ol.getOwner()).getName();
+                        // Capture the owner now: at confirmation time the live owner may have changed
+                        // (another player bought the land up), and the check must compare against this
+                        UUID buyupOwner = ol.getOwner();
+                        String originalOwner = plugin.getServer().getOfflinePlayer(buyupOwner).getName();
 
                         if (!hasMoney(player, costForBuyer, landName, chunk)) {
                             return;
@@ -199,7 +202,7 @@ public class Claim extends LandlordCommand {
                             PrincepsLib.getConfirmationManager().draw(player, Desc, Desc,
                                     (p) -> {
                                         handleInactiveClaim(player, ol, costForBuyer, payBackForInactive,
-                                                originalOwner);
+                                                buyupOwner, originalOwner);
                                         player.closeInventory();
                                     }, (p) -> {
                                         lm.sendMessage(player, lm.getString(player, "Commands.Claim.aborted"));
@@ -208,7 +211,7 @@ public class Claim extends LandlordCommand {
 
                         } else {
                             handleInactiveClaim(player, ol, costForBuyer, payBackForInactive,
-                                    originalOwner);
+                                    buyupOwner, originalOwner);
                         }
 
                     } else {
@@ -241,14 +244,20 @@ public class Claim extends LandlordCommand {
     }
 
     private void handleInactiveClaim(Player player, IOwnedLand ol, double costForBuyer, double payBackForInactive,
-                                     String originalOwner) {
+                                     UUID buyupOwner, String originalOwner) {
         Chunk chunk = ol.getChunk();
 
         // Re-validate after the confirmation dialog: the land may have been bought up or unclaimed by someone
-        // else in the meantime, otherwise two buyers can pay for the same land
+        // else in the meantime. The owner must be compared against the owner captured at dialog time,
+        // NOT against the live owner (which would be a tautology and let a second buyer pay for the same land).
         IOwnedLand current = wg.getRegion(chunk);
-        if (current == null || !current.isOwner(ol.getOwner())) {
+        if (current == null || !current.isOwner(buyupOwner)) {
             lm.sendMessage(player, lm.getString(player, "Commands.Claim.aborted"));
+            return;
+        }
+
+        // The balance may have dropped while the dialog was open
+        if (!hasMoney(player, costForBuyer, ol.getName(), chunk)) {
             return;
         }
 
@@ -261,9 +270,12 @@ public class Claim extends LandlordCommand {
         }
 
         if (Options.isVaultEnabled()) {
-            vault.take(player, costForBuyer);
+            if (!vault.take(player, costForBuyer)) {
+                lm.sendMessage(player, lm.getString(player, "Commands.Claim.aborted"));
+                return;
+            }
             if (payBackForInactive > 0) {
-                vault.give(ol.getOwner(), payBackForInactive, player.getWorld());
+                vault.give(buyupOwner, payBackForInactive, player.getWorld());
             }
         }
 
@@ -301,8 +313,18 @@ public class Claim extends LandlordCommand {
         UUID originalOwner = ol.getOwner();
         Chunk chunk = ol.getChunk();
 
-        vault.take(player, price);
-        vault.give(originalOwner, price, player.getWorld());
+        // The balance may have dropped while the dialog was open
+        if (!hasMoney(player, price, ol.getName(), chunk)) {
+            return;
+        }
+
+        if (Options.isVaultEnabled()) {
+            if (!vault.take(player, price)) {
+                lm.sendMessage(player, lm.getString(player, "Commands.Claim.aborted"));
+                return;
+            }
+            vault.give(originalOwner, price, player.getWorld());
+        }
 
         ol.replaceOwner(player.getUniqueId());
         // Unset the price flag right away: if anything below fails, the land must not stay buyable,
@@ -341,20 +363,33 @@ public class Claim extends LandlordCommand {
             return;
         }
 
+        // The balance may have dropped while the dialog was open
+        if (Options.isVaultEnabled() && calculatedCost > 0 && !vault.hasBalance(player, calculatedCost)) {
+            lm.sendMessage(player, lm.getString(player, "Commands.Claim.notEnoughMoney")
+                    .replace("%money%", vault.format(calculatedCost))
+                    .replace("%chunk%", landName)
+                    .replace("%location%", wg.formatLocation(chunk)));
+            return;
+        }
+
         IOwnedLand claim = wg.claim(chunk, player.getUniqueId());
         if (claim == null) {
             lm.sendMessage(player, lm.getString(player, "Commands.Claim.notAllowed"));
             return;
         }
 
-        // Charge only after the claim succeeded, this avoids refund paths entirely
+        // The balance may have dropped while the dialog was open; charge only after the claim succeeded
         if (Options.isVaultEnabled() && calculatedCost > 0) {
-            vault.take(player, calculatedCost);
-            lm.sendMessage(player, lm.getString(player, "Commands.Claim.moneyTook")
-                    .replace("%money%", vault.format(calculatedCost))
-                    .replace("%chunk%", landName)
-                    .replace("%location%", wg.formatLocation(chunk))
-            );
+            if (!vault.take(player, calculatedCost)) {
+                plugin.getLogger().warning("Could not withdraw " + calculatedCost + " from " + player.getName()
+                        + " after claiming " + claim.getName() + "; the claim stays, please check your economy plugin.");
+            } else {
+                lm.sendMessage(player, lm.getString(player, "Commands.Claim.moneyTook")
+                        .replace("%money%", vault.format(calculatedCost))
+                        .replace("%chunk%", landName)
+                        .replace("%location%", wg.formatLocation(chunk))
+                );
+            }
         }
 
         lm.sendMessage(player, lm.getString(player, "Commands.Claim.success")

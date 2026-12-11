@@ -83,7 +83,7 @@ public class Advertise extends LandlordCommand {
         // deposit in most economy implementations), zero would give the land away, NaN/Infinity would make it
         // unbuable. -1 marks a land as not advertised.
         if (price <= 0 || Double.isNaN(price) || Double.isInfinite(price)) {
-            lm.sendMessage(player, lm.getString(player, "Commands.Advertise.notOwnFreeLand"));
+            lm.sendMessage(player, lm.getString(player, "Commands.Advertise.invalidPrice"));
             return;
         }
 

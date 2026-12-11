@@ -15,9 +15,10 @@ public class LPlayer implements IPlayer {
 
     private UUID uuid;
     private String name;
-    private int claims;
-    private Location home;
-    private LocalDateTime localDateTime;
+    // volatile: the async autosave reads these while the main thread mutates them (shop, homes, logouts)
+    private volatile int claims;
+    private volatile Location home;
+    private volatile LocalDateTime localDateTime;
 
     public LPlayer(UUID uuid, String name, int claims, Location home, LocalDateTime lastseen) {
         this.uuid = uuid;

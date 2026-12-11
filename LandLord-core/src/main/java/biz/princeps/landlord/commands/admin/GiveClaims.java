@@ -63,7 +63,13 @@ public class GiveClaims extends LandlordCommand {
                     if (checkPermission(player, amount)) {
                         if (vault.hasBalance(player, cost)) {
 
-                            vault.take(player, cost);
+                            if (!vault.take(player, cost)) {
+                                lm.sendMessage(player, plugin.getLangManager().getString("Shop.notEnoughMoney")
+                                        .replace("%number%", amount + "")
+                                        .replace("%cost%", vault.format(cost)));
+                                player.closeInventory();
+                                return;
+                            }
                             lm.sendMessage(player, plugin.getLangManager().getString("Shop.success")
                                     .replace("%number%", amount + "")
                                     .replace("%cost%", vault.format(cost)));
