@@ -39,6 +39,7 @@ tasks {
         relocate("org.slf4j.slf4j-api", shadebade + "slf4j-api")
         relocate("io.github", shadebade + "nbteditor")
         relocate("io.papermc.lib", shadebade + "paperlib")
+        relocate("net.kyori", shadebade + "kyori")
         mergeServiceFiles()
         archiveBaseName.set(project.parent?.name)
     }

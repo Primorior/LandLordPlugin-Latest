@@ -44,6 +44,8 @@ Commands:
       - '&f&lLand&c&lLord &a- Terrain libre'
       - '&7Nom&8: &c%landid%'
       - '&7&oPrix: &c&o%price%'
+  Multi:
+    hugeSize: '&cThe given radius is too high for the server''s render distance. To avoid making the server lag or even crash, please use a value lower than %max_size%!'
   MultiClaim:
     guiMessage: 'Protéger %amount% terrains (%cost%) ?'
     chatMessage: '&aCliquez pour confirmer votre achat de %amount% terrains ! Cela vous coûtera %cost%'

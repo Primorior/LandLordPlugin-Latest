@@ -29,6 +29,17 @@ public final class LegacyText {
         return legacy.replaceAll("&(?=[0-9a-fk-orA-FK-OR])", "§");
     }
 
+    public static List<String> normalize(List<String> legacy) {
+        if (legacy == null) {
+            return null;
+        }
+        List<String> lines = new ArrayList<>(legacy.size());
+        for (String line : legacy) {
+            lines.add(normalize(line));
+        }
+        return lines;
+    }
+
     public static Component toComponent(String legacy) {
         if (legacy == null) {
             return null;

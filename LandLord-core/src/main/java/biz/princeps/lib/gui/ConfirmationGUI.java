@@ -39,13 +39,13 @@ public class ConfirmationGUI extends AbstractGUI {
     protected void create() {
         ItemStack item = MaterialProxy.GREEN_WOOL.crossVersion();
         ItemMeta meta = item.getItemMeta();
-        meta.displayName(LegacyText.toComponent(confirm));
+        meta.setDisplayName(LegacyText.normalize(confirm));
         item.setItemMeta(meta);
         this.setIcon(0, new Icon(item).addClickAction(onAccept));
 
         ItemStack item2 = MaterialProxy.RED_WOOL.crossVersion();
         ItemMeta meta2 = item2.getItemMeta();
-        meta2.displayName(LegacyText.toComponent(decline));
+        meta2.setDisplayName(LegacyText.normalize(decline));
         item2.setItemMeta(meta2);
         this.setIcon(8, new Icon(item2).addClickAction(onDecline));
     }

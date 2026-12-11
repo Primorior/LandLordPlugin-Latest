@@ -68,7 +68,7 @@ public class MultiPagedGUI extends AbstractGUI {
     public List<Icon> filter(String filter) {
         List<Icon> filtered = new ArrayList<>();
         for (Icon icon : icons) {
-            if (LegacyText.toLegacy(icon.itemStack.getItemMeta().displayName()).contains(filter)) {
+            if (icon.itemStack.getItemMeta().getDisplayName().contains(filter)) {
                 filtered.add(icon);
             }
         }

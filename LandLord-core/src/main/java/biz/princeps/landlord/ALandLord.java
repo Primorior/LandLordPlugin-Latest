@@ -31,8 +31,10 @@ import biz.princeps.landlord.manager.map.MapManager;
 import biz.princeps.landlord.multi.MultiTaskManager;
 import biz.princeps.landlord.persistent.LPlayer;
 import biz.princeps.landlord.placeholderapi.LLExpansion;
+import biz.princeps.landlord.util.Skulls;
 import biz.princeps.lib.PrincepsLib;
 import biz.princeps.lib.manager.ConfirmationManager;
+import biz.princeps.lib.util.PlatformAudiences;
 import net.milkbowl.vault.economy.Economy;
 import org.bukkit.World;
 import org.bukkit.entity.Player;
@@ -86,6 +88,8 @@ public abstract class ALandLord extends JavaPlugin implements ILandLord, Listene
         setupMultiTaskManager();
         setupAutosave();
         postloadPrincepsLib();
+        // surface the skull texture support of this server once at startup instead of at first use
+        Skulls.checkTextureSupport(this);
     }
 
     @Override
@@ -165,6 +169,7 @@ public abstract class ALandLord extends JavaPlugin implements ILandLord, Listene
     @Override
     public void setupPrincepsLib() {
         PrincepsLib.setPluginInstance(this);
+        PlatformAudiences.init(this);
         PrincepsLib.getConfirmationManager().setState(ConfirmationManager.STATE.valueOf(getConfig().getString(
                 "ConfirmationDialog.mode")));
         PrincepsLib.getConfirmationManager().setTimout(getConfig().getInt("ConfirmationDialog.timeout"));

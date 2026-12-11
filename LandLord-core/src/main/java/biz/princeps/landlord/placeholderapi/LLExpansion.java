@@ -39,14 +39,17 @@ public class LLExpansion extends PlaceholderExpansion {
         return "landlord";
     }
 
+    // getDescription() instead of getPluginMeta(): the latter only exists on Paper, not Spigot
+    @SuppressWarnings("deprecation")
     @Override
     public String getAuthor() {
-        return String.valueOf(plugin.getPluginMeta().getAuthors());
+        return String.valueOf(plugin.getDescription().getAuthors());
     }
 
+    @SuppressWarnings("deprecation")
     @Override
     public String getVersion() {
-        return plugin.getPluginMeta().getVersion();
+        return plugin.getDescription().getVersion();
     }
 
     @Override

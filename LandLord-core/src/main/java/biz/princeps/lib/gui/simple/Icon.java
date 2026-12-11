@@ -30,18 +30,22 @@ public class Icon {
 
     public Icon setName(String name) {
         ItemMeta meta = itemStack.getItemMeta();
-        meta.displayName(LegacyText.toComponent(name));
+        meta.setDisplayName(LegacyText.normalize(name));
         itemStack.setItemMeta(meta);
         return this;
     }
 
     public List<String> getLore() {
-        return LegacyText.toLegacy(itemStack.getItemMeta().lore());
+        return itemStack.getItemMeta().getLore();
     }
 
     public Icon setLore(List<String> lore) {
         ItemMeta meta = itemStack.getItemMeta();
-        meta.lore(LegacyText.toComponents(lore));
+        List<String> normalized = new ArrayList<>(lore.size());
+        for (String line : lore) {
+            normalized.add(LegacyText.normalize(line));
+        }
+        meta.setLore(normalized);
         itemStack.setItemMeta(meta);
         return this;
     }

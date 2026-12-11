@@ -1,9 +1,7 @@
 package biz.princeps.landlord.util;
 
 import biz.princeps.landlord.api.ILandLord;
-import com.destroystokyo.paper.profile.PlayerProfile;
-import com.destroystokyo.paper.profile.ProfileProperty;
-import org.bukkit.Bukkit;
+import org.bukkit.Material;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.inventory.meta.SkullMeta;
 
@@ -37,6 +35,22 @@ public enum Skulls {
     ;
 
     final String texture;
+
+    /**
+     * True when the Paper profile API is present. Paper ships it as part of its API; plain
+     * Spigot does not, so custom textures are unsupported there (checked once, no reflection
+     * on server internals involved).
+     */
+    private static final boolean paperProfileApiPresent = detectPaperProfileApi();
+
+    private static boolean detectPaperProfileApi() {
+        try {
+            Class.forName("com.destroystokyo.paper.profile.PlayerProfile");
+            return true;
+        } catch (ClassNotFoundException e) {
+            return false;
+        }
+    }
 
     Skulls(String texture) {
         this.texture = texture;
@@ -85,18 +99,51 @@ public enum Skulls {
         return list;
     }
 
+    /**
+     * Applies one texture once at startup, so the skull texture support of the running server
+     * shows up in the log immediately instead of the first time a GUI with skulls is opened.
+     */
+    public static void checkTextureSupport(ILandLord plugin) {
+        CASH.getSkull(plugin);
+    }
+
     public ItemStack getSkull(ILandLord plugin) {
-        UUID uuid = UUID.randomUUID();
-        ItemStack head = plugin.getMaterialsManager().getPlayerHead(uuid);
+        // deliberately without an owner: the look is fully determined by the texture profile set
+        // below; a random owner UUID would make the server fetch skins from Mojang for nothing
+        ItemStack head = new ItemStack(Material.PLAYER_HEAD);
         if (texture.isEmpty())
             return head;
 
         SkullMeta headMeta = (SkullMeta) head.getItemMeta();
-        PlayerProfile profile = Bukkit.createProfile(uuid, uuid.toString().substring(0, 16));
-        profile.setProperty(new ProfileProperty("textures", texture));
-        headMeta.setPlayerProfile(profile);
+        applyTexture(plugin, headMeta);
         head.setItemMeta(headMeta);
         return head;
+    }
+
+    private static boolean paperApiMissingLogged;
+    private static boolean textureFailureLogged;
+
+    private void applyTexture(ILandLord plugin, SkullMeta headMeta) {
+        if (!paperProfileApiPresent) {
+            if (!paperApiMissingLogged) {
+                paperApiMissingLogged = true;
+                plugin.getLogger().info("Custom skull textures are only supported on Paper; " +
+                        "skull heads will show the default skin on this server.");
+            }
+            return;
+        }
+
+        try {
+            // isolated in PaperSkullTextures so that this class reference is only ever loaded on Paper
+            PaperSkullTextures.apply(headMeta, UUID.randomUUID(), texture);
+        } catch (RuntimeException e) {
+            // the texture is cosmetic; never break a GUI over it
+            if (!textureFailureLogged) {
+                textureFailureLogged = true;
+                plugin.getLogger().warning("Could not apply a custom skull texture, the head will show the default " +
+                        "skin. Further failures will not be logged again. (" + e + ")");
+            }
+        }
     }
 
     @Override

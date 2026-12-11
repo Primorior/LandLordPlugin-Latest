@@ -1,6 +1,7 @@
 package biz.princeps.lib.crossversion;
 
 import biz.princeps.lib.util.LegacyText;
+import biz.princeps.lib.util.PlatformAudiences;
 import org.bukkit.Location;
 import org.bukkit.Particle;
 import org.bukkit.entity.Player;
@@ -16,7 +17,7 @@ public class Stuff {
     }
 
     public void sendActionBar(Player p, String text) {
-        p.sendActionBar(LegacyText.toComponent(text));
+        PlatformAudiences.get().player(p).sendActionBar(LegacyText.toComponent(text));
     }
 
     public void spawnPublicParticle(Location loc, Particle particle, int amount) {

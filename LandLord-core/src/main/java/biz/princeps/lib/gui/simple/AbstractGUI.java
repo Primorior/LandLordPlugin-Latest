@@ -2,8 +2,6 @@ package biz.princeps.lib.gui.simple;
 
 import biz.princeps.lib.util.LegacyText;
 import biz.princeps.lib.PrincepsLib;
-import net.kyori.adventure.text.Component;
-import net.kyori.adventure.text.serializer.legacy.LegacyComponentSerializer;
 import org.bukkit.Material;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
@@ -179,9 +177,8 @@ public abstract class AbstractGUI implements InventoryHolder {
      * @return A completable future with the opened inventory
      */
     public CompletableFuture<Inventory> display() {
-        // the title is a legacy string with color codes; Paper wants an Adventure component here
-        Component titleComponent = LegacyComponentSerializer.legacySection().deserialize(title);
-        this.inventory = plugin.getServer().createInventory(this, size, titleComponent);
+        // plain string titles work on both Spigot and Paper; the component overload is Paper-only
+        this.inventory = plugin.getServer().createInventory(this, size, title);
 
         if (generateAsync) {
             CompletableFuture<Inventory> completableFuture = new CompletableFuture<>();

@@ -1,6 +1,7 @@
 package biz.princeps.landlord.manager;
 
 import biz.princeps.lib.util.LegacyText;
+import biz.princeps.lib.util.PlatformAudiences;
 import biz.princeps.landlord.api.ILandLord;
 import biz.princeps.landlord.api.ILangManager;
 import com.google.common.collect.Lists;
@@ -111,7 +112,7 @@ public class LangManager implements ILangManager {
         if (msg.equals("MISSING STRING") && plugin.getConfig().getBoolean("CommandSettings.Main.enableMissingStringWarning")) {
             player.sendMessage("§cThe string you are looking for does not exist. Please check the log for further information!");
         } else {
-            player.sendMessage(LegacyText.toComponent(msg));
+            PlatformAudiences.get().sender(player).sendMessage(LegacyText.toComponent(msg));
         }
     }
 }

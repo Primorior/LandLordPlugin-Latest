@@ -1,6 +1,7 @@
 package biz.princeps.landlord.listener;
 
 import biz.princeps.lib.util.LegacyText;
+import biz.princeps.lib.util.PlatformAudiences;
 import biz.princeps.landlord.api.ILandLord;
 import biz.princeps.landlord.api.events.LandChangeEvent;
 import net.kyori.adventure.text.Component;
@@ -23,13 +24,14 @@ public class LandChangeListener extends BasicListener {
         // that would be super cool with switch expressions :(
         switch (type) {
             case ActionBar:
-                sendMessage = (message, player) -> player.sendActionBar(LegacyText.toComponent(message));
+                sendMessage = (message, player) -> PlatformAudiences.get().player(player)
+                        .sendActionBar(LegacyText.toComponent(message));
                 break;
             case Chat:
                 sendMessage = (message, player) -> plugin.getLangManager().sendMessage(player, message);
                 break;
             case Title:
-                sendMessage = (message, player) -> player.showTitle(Title.title(
+                sendMessage = (message, player) -> PlatformAudiences.get().player(player).showTitle(Title.title(
                         message == null ? Component.empty() : LegacyText.toComponent(message), Component.empty(),
                         Title.Times.times(Duration.ofMillis(500), Duration.ofMillis(3500), Duration.ofMillis(1000))));
                 break;

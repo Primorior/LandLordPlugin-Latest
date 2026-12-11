@@ -115,7 +115,9 @@ public class LandLord extends ALandLord {
                     "use LandLord. Maybe adequate WorldEdit plugin missing?");
             return false;
         } else {
-            String worldGuardVersion = getWorldGuard().getPluginMeta().getVersion();
+            // getDescription() instead of getPluginMeta(): the latter only exists on Paper, not Spigot
+            @SuppressWarnings("deprecation")
+            String worldGuardVersion = getWorldGuard().getDescription().getVersion();
             if (worldGuardVersion.charAt(0) < '7') {
                 haltPlugin("Invalid WorldGuard Version found. LandLord requires WG 7.0.0+ ! You have WG " + worldGuardVersion);
                 return false;

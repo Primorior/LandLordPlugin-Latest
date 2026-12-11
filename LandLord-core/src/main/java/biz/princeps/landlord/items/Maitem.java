@@ -42,8 +42,8 @@ public class Maitem extends AbstractItem {
         String name = plugin.getLangManager().getRawString("MaItem.itemname");
 
         ItemMeta meta = STACK.getItemMeta();
-        meta.displayName(LegacyText.toComponent(name));
-        meta.lore(LegacyText.toComponents(lore));
+        meta.setDisplayName(LegacyText.normalize(name));
+        meta.setLore(LegacyText.normalize(lore));
         STACK.setItemMeta(meta);
     }
 

@@ -7,6 +7,7 @@ import biz.princeps.landlord.api.events.PlayerBrokeSecureWorldEvent;
 import biz.princeps.landlord.util.JavaUtils;
 import biz.princeps.lib.PrincepsLib;
 import biz.princeps.lib.util.LegacyText;
+import biz.princeps.lib.util.PlatformAudiences;
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.title.Title;
 import org.bukkit.Location;
@@ -123,7 +124,7 @@ public class SecureWorldListener extends BasicListener {
                 plugin.getLangManager().sendMessage(p, plugin.getLangManager().getString("Alerts.tresholdNotReached")
                         .replace("%x%", treshold + ""));
             } else if (display == MessageDisplay.Title) {
-                p.showTitle(Title.title(LegacyText.toComponent(rawString), Component.empty(),
+                PlatformAudiences.get().player(p).showTitle(Title.title(LegacyText.toComponent(rawString), Component.empty(),
                         Title.Times.times(Duration.ofMillis(500), Duration.ofMillis(3500), Duration.ofMillis(1000))));
             }
 

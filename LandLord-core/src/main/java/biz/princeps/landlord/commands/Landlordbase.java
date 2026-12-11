@@ -325,10 +325,11 @@ public class Landlordbase extends MainCommand {
                     Sets.newHashSet());
         }
 
+        @SuppressWarnings("deprecation")
         @Override
         public void onCommand(Properties properties, Arguments arguments) {
             String msg = plugin.getLangManager().getTag() + " &aLandLord version: &7%version%"
-                    .replace("%version%", plugin.getPluginMeta().getVersion());
+                    .replace("%version%", plugin.getDescription().getVersion());
             properties.sendMessage(LegacyText.normalize(msg));
         }
     }

@@ -32,7 +32,8 @@ public class LLItem extends LandlordCommand {
             target = arguments.get(0);
         } else {
             if (properties.isPlayer()) {
-                target = LegacyText.toLegacy(properties.getPlayer().displayName());
+                // getDisplayName() instead of displayName(): the latter is Paper-only
+                target = LegacyText.normalize(properties.getPlayer().getDisplayName());
             }
         }
 

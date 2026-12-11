@@ -44,14 +44,17 @@ Commands:
       - '&f&lLand&c&lLord &a- Kostenfreies Land'
       - '&7Landname&8: &c%landid%'
       - '&7&oPreis: &c&o%price%'
+  Multi:
+    hugeSize: '&cDer angegebene Radius ist zu gross fuer die Renderdistanz des Servers. Um Lag oder gar einen Crash zu vermeiden, benutze bitte einen Wert kleiner als %max_size%!'
   MultiClaim:
     guiMessage: 'Claime %amount% Chunks (%cost%)'
     chatMessage: '&aKlicken um den Kauf von %amount% Chunks zu bestaetigen! Das wird %cost% kosten!'
     noLands: '&cIn den von dir gewaehlten Radius sind keine claimbaren Chunks verfuegbar!'
     abort: '&cDu hast das claimen von %amount% Chunks abgebrochen!'
+    hugeSize: '&cDie Groesse des Multiclaim ist zu gross fuer die Renderdistanz des Servers. Um Lag oder gar einen Crash zu vermeiden, benutze bitte einen Wert kleiner als %max_size%!'
   MultiUnclaim:
-    confirm: '&cConfirm unclaim of your selected lands'
-    hugeSize: '&cMultiunclaim''s size is too high for the server''s render distance. To avoid making the server lagging, even crashing, please use a value lower than %max_size%!'
+    confirm: '&cBestaetige das Unclaimen deiner ausgewaehlten Lands'
+    hugeSize: '&cDie Groesse des Multiunclaim ist zu gross fuer die Renderdistanz des Servers. Um Lag oder gar einen Crash zu vermeiden, benutze bitte einen Wert kleiner als %max_size%!'
     notOwnFreeLand: '&cYou do not own any land!'
     success: '&7You successfully unclaimed %amount% selected chunk(s) &7and got &c%money% &7back'
   MultiAddfriend:
@@ -376,6 +379,7 @@ Commands:
     notOwnFreeLand: '&7Dieses Grundstück gehört dir nicht.'
     notOwn: '&7Dieses Grundstück gehört dir nicht.'
     success: '&eSie bieten jetzt das Grundstück %landname% für %price% an.'
+    invalidPrice: '&cDer Preis muss eine positive Zahl sein.'
   RemoveAdvertise:
     success: '&aFür das Grundstück %landname% wurde die Verkaufsabsicht zurückgezogen.'
     noAdvertise: '%eDas Grundstück %landname% steht nicht zum verkauf!'

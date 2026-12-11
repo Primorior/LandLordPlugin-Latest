@@ -1,6 +1,7 @@
 package biz.princeps.landlord.manager;
 
 import biz.princeps.landlord.api.IUtilsManager;
+import biz.princeps.lib.util.PlatformAudiences;
 import net.kyori.adventure.text.Component;
 import org.bukkit.Location;
 import org.bukkit.Material;
@@ -15,7 +16,7 @@ public class UtilsManager implements IUtilsManager {
 
     @Override
     public void sendComponent(Player player, Component message) {
-        player.sendMessage(message);
+        PlatformAudiences.get().player(player).sendMessage(message);
     }
 
     @Override

@@ -19,6 +19,15 @@ disabled-worlds:
 
 language: en
 
+# -----------        Autosave        -----------
+# Periodically saves all online players' data to the storage backend,
+# so nothing is lost in case the server crashes.
+# enabled: whether the autosave should run at all
+# interval: minutes between two saves
+Autosave:
+  enabled: true
+  interval: 15
+
 # amount of entries per page in the help menu
 HelpCommandPerSite: 10
 
@@ -706,7 +715,6 @@ Manage:
       - ZOMBIE
       - SLIME
       - GHAST
-      - PIG_ZOMBIE
       - ENDERMAN
       - CAVE_SPIDER
       - SILVERFISH
@@ -718,6 +726,7 @@ Manage:
       - PIG
       - SHEEP
       - COW
+      - MOOSHROOM
       - CHICKEN
       - SQUID
       - WOLF
@@ -806,5 +815,5 @@ worlds:
   world_nether:
   world_the_end:
 
-check-1-18-world-heights: true
+check-1-18-world-heights: false
 version: 35

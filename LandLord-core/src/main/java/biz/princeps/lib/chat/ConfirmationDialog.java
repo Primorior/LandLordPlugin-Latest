@@ -3,6 +3,7 @@ package biz.princeps.lib.chat;
 import biz.princeps.lib.PrincepsLib;
 import biz.princeps.lib.gui.simple.Action;
 import biz.princeps.lib.util.LegacyText;
+import biz.princeps.lib.util.PlatformAudiences;
 import net.kyori.adventure.text.event.ClickEvent;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
@@ -44,7 +45,7 @@ public class ConfirmationDialog {
     }
 
     public void display(Player p) {
-        p.sendMessage(LegacyText.toComponent(message).clickEvent(ClickEvent.runCommand(confirmCommand)));
+        PlatformAudiences.get().player(p).sendMessage(LegacyText.toComponent(message).clickEvent(ClickEvent.runCommand(confirmCommand)));
         DialogHandler.addPlayer(p.getUniqueId(), this);
         runnable = new BukkitRunnable() {
             @Override

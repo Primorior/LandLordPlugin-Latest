@@ -44,6 +44,8 @@ Commands:
       - '&f&lLand&c&lLord &a- Free Land'
       - '&7Landname&8: &c%landid%'
       - '&7&oPrice: &c&o%price%'
+  Multi:
+    hugeSize: '&cThe given radius is too high for the server''s render distance. To avoid making the server lag or even crash, please use a value lower than %max_size%!'
   MultiClaim:
     guiMessage: 'Claim %amount% lands (%cost%)'
     chatMessage: '&aClick to confirm the purchase of %amount% lands! This will cost %cost%!'
@@ -379,6 +381,7 @@ Commands:
     notOwnFreeLand: '&7You do not own this chunk'
     notOwn: '&7You do not own this chunk. It is owned by &c%owner%'
     success: '&eYou are now offering %landname% for %price%'
+    invalidPrice: '&cThe price must be a positive number.'
   RemoveAdvertise:
     success: '&aSuccessfully removed advertise from land %landname%'
     noAdvertise: '%eThere is no advertise on land %landname%'
