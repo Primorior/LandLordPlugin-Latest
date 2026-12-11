@@ -95,6 +95,10 @@ public class Manage extends LandlordCommand {
                         MultiMode mode = MultiMode.valueOf(arguments.get(1).toUpperCase());
                         int radius = arguments.getInt(2);
 
+                        if (!MultiMode.isRadiusAllowed(plugin, player, radius)) {
+                            return;
+                        }
+
                         setGreet(player, args, new ArrayList<>(mode.getLandsOf(radius, player.getLocation(), player.getUniqueId(), wg)), 3);
                     } catch (IllegalArgumentException | ArgumentsOutOfBoundsException ignored) {
                     }
@@ -103,6 +107,10 @@ public class Manage extends LandlordCommand {
                     try {
                         MultiMode mode = MultiMode.valueOf(arguments.get(1).toUpperCase());
                         int radius = arguments.getInt(2);
+
+                        if (!MultiMode.isRadiusAllowed(plugin, player, radius)) {
+                            return;
+                        }
 
                         setFarewell(player, args, new ArrayList<>(mode.getLandsOf(radius, player.getLocation(), player.getUniqueId(), wg)), 3);
                     } catch (IllegalArgumentException | ArgumentsOutOfBoundsException ignored) {
@@ -131,8 +139,24 @@ public class Manage extends LandlordCommand {
     }
 
 
+    /**
+     * Drops every land the player is not allowed to manage. Without this check, anyone could overwrite the greet
+     * or farewell message of any foreign land via "ll manage <landid> setgreet <text>" or by standing in it.
+     * Admins with landlord.admin.manage may manage foreign lands.
+     */
+    private List<IOwnedLand> filterManageable(Player player, List<IOwnedLand> lands) {
+        List<IOwnedLand> manageable = new ArrayList<>();
+        for (IOwnedLand land : lands) {
+            if (land != null && (land.isOwner(player.getUniqueId()) || player.hasPermission("landlord.admin.manage"))) {
+                manageable.add(land);
+            }
+        }
+        return manageable;
+    }
+
     private void setGreet(Player player, String[] args, List<IOwnedLand> lands, int casy) {
-        if (lands.isEmpty() || lands.get(0) == null) {
+        lands = filterManageable(player, lands);
+        if (lands.isEmpty()) {
             lm.sendMessage(player, lm.getString(player, "Commands.Manage.notOwnFreeLand"));
             return;
         }
@@ -161,7 +185,8 @@ public class Manage extends LandlordCommand {
     }
 
     private void setFarewell(Player player, String[] args, List<IOwnedLand> lands, int casy) {
-        if (lands.isEmpty() || lands.get(0) == null) {
+        lands = filterManageable(player, lands);
+        if (lands.isEmpty()) {
             lm.sendMessage(player, lm.getString(player, "Commands.Manage.notOwnFreeLand"));
             return;
         }

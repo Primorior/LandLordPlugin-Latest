@@ -50,6 +50,10 @@ public class MultiManage extends LandlordCommand {
 
         Player player = properties.getPlayer();
 
+        if (!MultiMode.isRadiusAllowed(plugin, player, radius)) {
+            return;
+        }
+
         List<IOwnedLand> lands = new ArrayList<>(mode.getLandsOf(radius, player.getLocation(), player.getUniqueId(), wg));
 
         if (lands.isEmpty()) {

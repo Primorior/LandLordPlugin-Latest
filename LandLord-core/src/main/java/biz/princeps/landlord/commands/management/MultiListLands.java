@@ -89,6 +89,9 @@ public class MultiListLands extends LandlordCommand {
     }
 
     private void onListLands(Player sender, MultiMode mode, int radius, IPlayer target, int page) {
+        if (!MultiMode.isRadiusAllowed(plugin, sender, radius)) {
+            return;
+        }
         if (isDisabledWorld(sender)) {
             return;
         }

@@ -44,6 +44,8 @@ Commands:
       - '&f&lLand&c&lLord &a- Kostenfreies Land'
       - '&7Landname&8: &c%landid%'
       - '&7&oPreis: &c&o%price%'
+  Multi:
+    hugeSize: '&cThe given radius is too high for the server''s render distance. To avoid making the server lag or even crash, please use a value lower than %max_size%!'
   MultiClaim:
     guiMessage: 'Claime %amount% Chunks (%cost%)'
     chatMessage: '&aKlicken um den Kauf von %amount% Chunks zu bestaetigen! Das wird %cost% kosten!'

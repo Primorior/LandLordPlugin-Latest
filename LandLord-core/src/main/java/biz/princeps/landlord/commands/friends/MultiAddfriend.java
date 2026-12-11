@@ -51,6 +51,9 @@ public class MultiAddfriend extends LandlordCommand {
     }
 
     private void onAddfriend(Player player, MultiMode mode, int radius, String name) {
+        if (!MultiMode.isRadiusAllowed(plugin, player, radius)) {
+            return;
+        }
         if (isDisabledWorld(player)) {
             return;
         }

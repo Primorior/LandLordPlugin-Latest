@@ -1,5 +1,6 @@
 package biz.princeps.landlord.multi;
 
+import biz.princeps.landlord.api.ILandLord;
 import biz.princeps.landlord.api.IOwnedLand;
 import biz.princeps.landlord.api.IWorldGuardManager;
 import biz.princeps.landlord.util.JavaUtils;
@@ -7,6 +8,7 @@ import org.bukkit.Chunk;
 import org.bukkit.Location;
 import org.bukkit.World;
 import org.bukkit.block.BlockFace;
+import org.bukkit.entity.Player;
 
 import java.util.HashSet;
 import java.util.Set;
@@ -110,6 +112,24 @@ public enum MultiMode {
     };
 
     public abstract Set<Location> getLandsLocations(int radius, Location center);
+
+    /**
+     * Validates the radius of a multi command against the server's view distance. Huge radii mean huge
+     * iteration counts with worldguard region lookups on the main thread and can freeze the whole server.
+     * Sends an error message to the player if the radius is invalid.
+     *
+     * @return true if the radius is safe to use, false otherwise
+     */
+    public static boolean isRadiusAllowed(ILandLord plugin, Player player, int radius) {
+        int maxSize = plugin.getServer().getViewDistance() + 2;
+        if (radius < 0 || radius > maxSize) {
+            plugin.getLangManager().sendMessage(player, plugin.getLangManager()
+                    .getString(player, "Commands.Multi.hugeSize")
+                    .replace("%max_size%", maxSize + ""));
+            return false;
+        }
+        return true;
+    }
 
     public Set<Chunk> getFreeLands(int radius, Location center, IWorldGuardManager worldGuardManager) {
         Set<Chunk> chunks = new HashSet<>();
