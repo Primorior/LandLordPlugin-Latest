@@ -35,6 +35,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.Set;
 import java.util.UUID;
+import java.util.logging.Level;
 
 
 /**
@@ -240,7 +241,7 @@ public class WorldGuardManager extends AWorldGuardManager {
         try {
             region.shift(BlockVector3.at(0, amount, 0));
         } catch (RegionOperationException e) {
-            e.printStackTrace();
+            wgPlugin.getLogger().log(Level.SEVERE, "Failed to shift region vertically", e);
         }
     }
 

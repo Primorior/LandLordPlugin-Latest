@@ -6,7 +6,7 @@ import biz.princeps.landlord.persistent.LPlayer;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.EventPriority;
-import org.bukkit.event.player.PlayerLoginEvent;
+import org.bukkit.event.player.PlayerJoinEvent;
 import org.bukkit.event.player.PlayerQuitEvent;
 
 import java.time.LocalDateTime;
@@ -23,7 +23,7 @@ public class JoinListener extends BasicListener {
     }
 
     @EventHandler(priority = EventPriority.MONITOR)
-    public void onJoin(PlayerLoginEvent event) {
+    public void onJoin(PlayerJoinEvent event) {
         Player p = event.getPlayer();
         plugin.getPlayerManager().getOffline(p.getUniqueId(), (offline) -> {
             if (offline == null) {

@@ -3,10 +3,13 @@ package biz.princeps.landlord.listener;
 import biz.princeps.lib.util.LegacyText;
 import biz.princeps.landlord.api.ILandLord;
 import biz.princeps.landlord.api.events.LandChangeEvent;
+import net.kyori.adventure.text.Component;
+import net.kyori.adventure.title.Title;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.EventPriority;
 
+import java.time.Duration;
 import java.util.function.BiConsumer;
 
 
@@ -26,7 +29,9 @@ public class LandChangeListener extends BasicListener {
                 sendMessage = (message, player) -> plugin.getLangManager().sendMessage(player, message);
                 break;
             case Title:
-                sendMessage = (message, player) -> player.sendTitle(LegacyText.normalize(message), null, 10, 70, 20);
+                sendMessage = (message, player) -> player.showTitle(Title.title(
+                        message == null ? Component.empty() : LegacyText.toComponent(message), Component.empty(),
+                        Title.Times.times(Duration.ofMillis(500), Duration.ofMillis(3500), Duration.ofMillis(1000))));
                 break;
             case Disabled:
             default:

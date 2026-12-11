@@ -38,7 +38,7 @@ public class ConfigUpdater {
         try {
             config.load(f);
         } catch (IOException | InvalidConfigurationException e) {
-            e.printStackTrace();
+            Bukkit.getLogger().log(Level.WARNING, "Failed to load config file " + f, e);
         }
 
         Set<String> keys = config.getKeys(true);

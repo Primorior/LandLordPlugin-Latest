@@ -153,7 +153,10 @@ public class OwnedLand extends AOwnedLand {
         List<String> rawList = plugin.getConfig().getStringList("Flags");
 
         for (String s : rawList) {
-            toReturn.add(getFlag(s));
+            ILLFlag flag = getFlag(s);
+            if (flag != null) {
+                toReturn.add(flag);
+            }
         }
         return toReturn;
     }
@@ -163,7 +166,7 @@ public class OwnedLand extends AOwnedLand {
         Flag<StateFlag.State> flag = getWGFlag(s.toLowerCase());
         if (flag == null) {
             plugin.getLogger().warning("Invalid worldguard flag found: " + s);
-
+            return null;
         }
         Material mat = Material.valueOf(plugin.getConfig()
                 .getString("Manage." + s.toLowerCase() + ".item"));
@@ -171,23 +174,29 @@ public class OwnedLand extends AOwnedLand {
         return new LLFlag(region, flag, mat);
     }
 
+    // GREET_MESSAGE/FAREWELL_MESSAGE are deprecated as a heads-up that their type will change to
+    // ComponentFlag in a future WorldGuard release; no replacement flag exists yet.
+    @SuppressWarnings("deprecation")
     @Override
     public String getGreetMessage() {
         String greetMessage = region.getFlag(Flags.GREET_MESSAGE);
         return greetMessage == null ? "" : greetMessage;
     }
 
+    @SuppressWarnings("deprecation")
     @Override
     public void setGreetMessage(String newmsg) {
         region.setFlag(Flags.GREET_MESSAGE, newmsg);
     }
 
+    @SuppressWarnings("deprecation")
     @Override
     public String getFarewellMessage() {
         String farewellMessage = region.getFlag(Flags.FAREWELL_MESSAGE);
         return farewellMessage == null ? "" : farewellMessage;
     }
 
+    @SuppressWarnings("deprecation")
     @Override
     public void setFarewellMessage(String newmsg) {
         region.setFlag(Flags.FAREWELL_MESSAGE, newmsg);
@@ -239,15 +248,16 @@ public class OwnedLand extends AOwnedLand {
         region.setFlag(WorldGuardManager.REGION_PRICE_FLAG, price);
     }
 
+    @SuppressWarnings("deprecation")
     @Override
     public void initFlags(UUID owner) {
         List<String> rawList = plugin.getConfig().getStringList("Flags");
 
         for (String s : rawList) {
-            Flag<StateFlag.State> flag = getWGFlag(s.toUpperCase());
+            Flag<StateFlag.State> flag = getWGFlag(s.toLowerCase());
             if (!(flag instanceof StateFlag)) {
-                plugin.getLogger().warning("Only stateflags are supported!");
-                return;
+                plugin.getLogger().warning("Invalid or non-stateflag found in config: " + s);
+                continue;
             }
             region.setFlag(flag.getRegionGroupFlag(), RegionGroup.MEMBERS);
             region.setFlag(flag, StateFlag.State.ALLOW);
@@ -274,6 +284,7 @@ public class OwnedLand extends AOwnedLand {
                 .getRawString("Alerts.defaultFarewell").replace("%owner%", p.getName()));
     }
 
+    @SuppressWarnings("deprecation")
     @Override
     public void updateFlags(UUID owner) {
         List<String> rawList = plugin.getConfig().getStringList("Flags");
@@ -293,6 +304,10 @@ public class OwnedLand extends AOwnedLand {
         // add missing flags
         for (String s : rawList) {
             Flag<StateFlag.State> flag = getWGFlag(s.toLowerCase());
+            if (flag == null) {
+                plugin.getLogger().warning("Invalid worldguard flag found: " + s);
+                continue;
+            }
             if (!region.getFlags().containsKey(flag)) {
                 region.setFlag(flag.getRegionGroupFlag(), RegionGroup.MEMBERS);
                 region.setFlag(flag, StateFlag.State.ALLOW);
@@ -317,7 +332,8 @@ public class OwnedLand extends AOwnedLand {
         if (!region.getFlags().containsKey(Flags.GREET_MESSAGE)) {
             region.setFlag(Flags.GREET_MESSAGE,
                     plugin.getLangManager().getRawString("Alerts.defaultGreeting").replace("%owner%", p.getName()));
-        } else if (!region.getFlags().containsKey(Flags.FAREWELL_MESSAGE)) {
+        }
+        if (!region.getFlags().containsKey(Flags.FAREWELL_MESSAGE)) {
             region.setFlag(Flags.FAREWELL_MESSAGE,
                     plugin.getLangManager().getRawString("Alerts.defaultFarewell").replace("%owner%", p.getName()));
         }

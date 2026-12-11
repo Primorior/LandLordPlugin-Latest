@@ -9,9 +9,9 @@ import com.google.common.cache.CacheBuilder;
 import me.clip.placeholderapi.expansion.PlaceholderExpansion;
 import org.bukkit.entity.Player;
 
+import java.time.Duration;
 import java.util.UUID;
 import java.util.concurrent.ExecutionException;
-import java.util.concurrent.TimeUnit;
 import java.util.logging.Level;
 
 public class LLExpansion extends PlaceholderExpansion {
@@ -27,10 +27,10 @@ public class LLExpansion extends PlaceholderExpansion {
         this.wg = plugin.getWGManager();
 
         this.cache = CacheBuilder.newBuilder()
-                .expireAfterWrite(500, TimeUnit.MILLISECONDS)
+                .expireAfterWrite(Duration.ofMillis(500))
                 .build();
         this.maxClaimPermissionCache = CacheBuilder.newBuilder()
-                .expireAfterWrite(10, TimeUnit.SECONDS)
+                .expireAfterWrite(Duration.ofSeconds(10))
                 .build();
     }
 

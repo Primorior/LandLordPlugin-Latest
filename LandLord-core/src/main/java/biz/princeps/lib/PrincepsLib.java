@@ -13,6 +13,7 @@ import org.bukkit.plugin.java.JavaPlugin;
 
 import java.io.File;
 import java.io.IOException;
+import java.util.logging.Level;
 
 /**
  * Created by spatium on 18.06.17.
@@ -62,14 +63,14 @@ public class PrincepsLib extends JavaPlugin implements Listener {
                 INSTANCE.getDataFolder().mkdirs();
                 file.createNewFile();
             } catch (IOException e) {
-                e.printStackTrace();
+                getPluginInstance().getLogger().log(Level.SEVERE, "Failed to create " + file, e);
             }
 
         YamlConfiguration config = new YamlConfiguration();
         try {
             config.load(file);
         } catch (IOException | InvalidConfigurationException e) {
-            e.printStackTrace();
+            getPluginInstance().getLogger().log(Level.SEVERE, "Failed to load " + file, e);
         }
 
         config.addDefault("MySQL.Hostname", "localhost");
@@ -81,7 +82,7 @@ public class PrincepsLib extends JavaPlugin implements Listener {
         try {
             config.save(file);
         } catch (IOException e) {
-            e.printStackTrace();
+            getPluginInstance().getLogger().log(Level.SEVERE, "Failed to save " + file, e);
         }
 
         return config;

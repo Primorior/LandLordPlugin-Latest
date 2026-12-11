@@ -10,6 +10,7 @@ import java.util.Arrays;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.Set;
+import java.util.logging.Level;
 
 /**
  * Project: PrincepsLib
@@ -49,7 +50,7 @@ public abstract class MainCommand extends BukkitCommand implements Command {
 
                     this.addSubcommand(subCommand);
                 } catch (InstantiationException | IllegalAccessException | InvocationTargetException e) {
-                    e.printStackTrace();
+                    PrincepsLib.getPluginInstance().getLogger().log(Level.SEVERE, "Failed to instantiate subcommand", e);
                 }
             }
         }

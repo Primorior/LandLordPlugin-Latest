@@ -15,6 +15,7 @@ import java.io.File;
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.logging.Level;
 
 /**
  * Project: LandLord
@@ -51,7 +52,7 @@ public class LangManager implements ILangManager {
 
             this.msg.load(f);
         } catch (IOException | InvalidConfigurationException e) {
-            e.printStackTrace();
+            plugin.getLogger().log(Level.SEVERE, "Failed to load language file " + filename, e);
         }
     }
 

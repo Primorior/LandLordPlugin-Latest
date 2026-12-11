@@ -24,6 +24,7 @@ import org.bukkit.entity.Player;
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
+import java.util.logging.Level;
 
 public class WGRegenerator implements IRegenerationManager {
 
@@ -67,7 +68,7 @@ public class WGRegenerator implements IRegenerationManager {
                     Operations.complete(operation);
 
                 } catch (IOException | WorldEditException e) {
-                    e.printStackTrace();
+                    plugin.getLogger().log(Level.SEVERE, "WorldEdit failed to regenerate land " + landName, e);
                 } catch (RuntimeException | LinkageError e) {
                     // e.g. NoSuchMethodError when the installed WorldEdit build does not match the running
                     // Paper version

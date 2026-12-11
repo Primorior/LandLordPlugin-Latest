@@ -12,6 +12,7 @@ import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.util.UUID;
 import java.util.function.Consumer;
+import java.util.logging.Level;
 
 public class SQLStorage extends Datastorage implements IStorage {
 
@@ -43,8 +44,7 @@ public class SQLStorage extends Datastorage implements IStorage {
             if (hasUpgraded)
                 executeAsync("UPDATE ll_version SET version = ?", CURRENT_VERSION);
         } catch (SQLException e) {
-            e.printStackTrace();
-            plugin.getLogger().warning("Error while handling upgrade!\nError:" + e.getMessage());
+            plugin.getLogger().log(Level.SEVERE, "Error while handling upgrade!", e);
         }
     }
 

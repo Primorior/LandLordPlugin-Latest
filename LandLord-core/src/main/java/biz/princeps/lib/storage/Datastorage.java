@@ -2,6 +2,7 @@ package biz.princeps.lib.storage;
 
 import com.zaxxer.hikari.HikariConfig;
 import com.zaxxer.hikari.HikariDataSource;
+import org.bukkit.Bukkit;
 import org.bukkit.plugin.Plugin;
 import org.bukkit.scheduler.BukkitRunnable;
 
@@ -11,6 +12,7 @@ import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.sql.Types;
 import java.util.function.Consumer;
+import java.util.logging.Level;
 
 /**
  * Project: LandLord
@@ -201,17 +203,17 @@ public class Datastorage {
             try {
                 res.close();
             } catch (SQLException e) {
-                e.printStackTrace();
+                Bukkit.getLogger().log(Level.SEVERE, "Failed to close database resources", e);
             }
             try {
                 pr.close();
             } catch (SQLException e) {
-                e.printStackTrace();
+                Bukkit.getLogger().log(Level.SEVERE, "Failed to close database resources", e);
             }
             try {
                 con.close();
             } catch (SQLException e) {
-                e.printStackTrace();
+                Bukkit.getLogger().log(Level.SEVERE, "Failed to close database resources", e);
             }
         }
     }

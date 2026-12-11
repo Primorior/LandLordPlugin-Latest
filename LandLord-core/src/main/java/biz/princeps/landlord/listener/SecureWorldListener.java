@@ -6,6 +6,9 @@ import biz.princeps.landlord.api.IWorldGuardManager;
 import biz.princeps.landlord.api.events.PlayerBrokeSecureWorldEvent;
 import biz.princeps.landlord.util.JavaUtils;
 import biz.princeps.lib.PrincepsLib;
+import biz.princeps.lib.util.LegacyText;
+import net.kyori.adventure.text.Component;
+import net.kyori.adventure.title.Title;
 import org.bukkit.Location;
 import org.bukkit.World;
 import org.bukkit.entity.Player;
@@ -15,6 +18,7 @@ import org.bukkit.event.block.BlockBreakEvent;
 import org.bukkit.event.block.BlockPlaceEvent;
 import org.bukkit.event.player.PlayerBucketEmptyEvent;
 
+import java.time.Duration;
 import java.util.HashSet;
 import java.util.Set;
 import java.util.stream.Collectors;
@@ -119,7 +123,8 @@ public class SecureWorldListener extends BasicListener {
                 plugin.getLangManager().sendMessage(p, plugin.getLangManager().getString("Alerts.tresholdNotReached")
                         .replace("%x%", treshold + ""));
             } else if (display == MessageDisplay.Title) {
-                p.sendTitle(rawString, null, 10, 70, 20);
+                p.showTitle(Title.title(LegacyText.toComponent(rawString), Component.empty(),
+                        Title.Times.times(Duration.ofMillis(500), Duration.ofMillis(3500), Duration.ofMillis(1000))));
             }
 
             e.setCancelled(true);

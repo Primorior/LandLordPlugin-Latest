@@ -7,6 +7,7 @@ import org.bukkit.plugin.java.JavaPlugin;
 import java.lang.reflect.Field;
 import java.util.HashSet;
 import java.util.Set;
+import java.util.logging.Level;
 
 /**
  * Project: PrincepsLib
@@ -45,7 +46,7 @@ public class CommandManager {
             bukkitCommandMap.setAccessible(true);
             this.cmdMap = (CommandMap) bukkitCommandMap.get(plugin.getServer());
         } catch (IllegalAccessException | NoSuchFieldException e) {
-            e.printStackTrace();
+            plugin.getLogger().log(Level.SEVERE, "Failed to access the Bukkit command map via reflection", e);
         }
     }
 

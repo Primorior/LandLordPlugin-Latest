@@ -22,6 +22,7 @@ import org.bukkit.event.EventHandler;
 import java.io.File;
 import java.io.FileOutputStream;
 import java.io.IOException;
+import java.util.logging.Level;
 
 /**
  * This listener creates a snapshot of a chunk after the claim process was done successfully.
@@ -58,7 +59,8 @@ public class WGRegenListener extends BasicListener {
         try {
             Operations.complete(forwardExtentCopy);
         } catch (WorldEditException worldEditException) {
-            worldEditException.printStackTrace();
+            plugin.getLogger().log(Level.SEVERE, "WorldEdit failed to snapshot land " + e.getLand().getName(),
+                    worldEditException);
         } catch (RuntimeException | LinkageError weError) {
             // e.g. NoSuchMethodError when the installed WorldEdit build does not match the running Paper
             // version. The claim itself already succeeded, only the snapshot is missing.
@@ -72,7 +74,8 @@ public class WGRegenListener extends BasicListener {
         try (ClipboardWriter writer = BuiltInClipboardFormat.SPONGE_SCHEMATIC.getWriter(new FileOutputStream(file))) {
             writer.write(clipboard);
         } catch (IOException ioException) {
-            ioException.printStackTrace();
+            plugin.getLogger().log(Level.SEVERE, "Failed to save the snapshot of land " + e.getLand().getName(),
+                    ioException);
         } catch (RuntimeException | LinkageError weError) {
             plugin.getLogger().warning("WorldEdit failed to save the snapshot of land " + e.getLand().getName()
                     + " (" + weError + "). Regeneration of this land will not work.");

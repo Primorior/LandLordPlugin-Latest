@@ -16,6 +16,7 @@ import java.io.InputStreamReader;
 import java.nio.file.Files;
 import java.nio.file.Paths;
 import java.nio.file.StandardCopyOption;
+import java.util.logging.Level;
 
 public class ConfigurationManager implements IConfigurationManager {
 
@@ -76,7 +77,7 @@ public class ConfigurationManager implements IConfigurationManager {
                     + ": missing keys were added, your existing values were kept. The old file was backed up as "
                     + pathToExisting + ".v" + jarVersion + ".");
         } catch (IOException | InvalidConfigurationException e) {
-            e.printStackTrace();
+            plugin.getLogger().log(Level.SEVERE, "Failed to update config " + pathToExisting, e);
         }
     }
 

@@ -14,6 +14,7 @@ import org.bukkit.scheduler.BukkitRunnable;
 import java.io.File;
 import java.io.IOException;
 import java.util.UUID;
+import java.util.logging.Level;
 import java.util.function.Consumer;
 
 public class FlatFileStorage implements IStorage {
@@ -34,7 +35,7 @@ public class FlatFileStorage implements IStorage {
             try {
                 customConfigFile.createNewFile();
             } catch (IOException e) {
-                e.printStackTrace();
+                plugin.getLogger().log(Level.SEVERE, "Failed to create storage file " + customConfigFile, e);
             }
         }
 
@@ -42,7 +43,7 @@ public class FlatFileStorage implements IStorage {
         try {
             customConfig.load(customConfigFile);
         } catch (IOException | InvalidConfigurationException e) {
-            e.printStackTrace();
+            plugin.getLogger().log(Level.SEVERE, "Failed to load storage file " + customConfigFile, e);
         }
     }
 
@@ -89,7 +90,7 @@ public class FlatFileStorage implements IStorage {
         try {
             customConfig.save(customConfigFile);
         } catch (IOException e) {
-            e.printStackTrace();
+            plugin.getLogger().log(Level.SEVERE, "Failed to save storage file " + customConfigFile, e);
         }
     }
 }

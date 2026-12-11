@@ -5,6 +5,7 @@ import biz.princeps.landlord.commands.LandlordCommand;
 import biz.princeps.landlord.items.Maitem;
 import biz.princeps.lib.command.Arguments;
 import biz.princeps.lib.command.Properties;
+import biz.princeps.lib.util.LegacyText;
 import com.google.common.collect.Sets;
 import org.bukkit.entity.Player;
 
@@ -31,7 +32,7 @@ public class LLItem extends LandlordCommand {
             target = arguments.get(0);
         } else {
             if (properties.isPlayer()) {
-                target = properties.getPlayer().getDisplayName();
+                target = LegacyText.toLegacy(properties.getPlayer().displayName());
             }
         }
 

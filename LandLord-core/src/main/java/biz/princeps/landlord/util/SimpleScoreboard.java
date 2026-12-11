@@ -1,10 +1,12 @@
 package biz.princeps.landlord.util;
 
 import biz.princeps.landlord.api.ILandLord;
+import biz.princeps.lib.util.LegacyText;
 import com.google.common.base.Preconditions;
 import org.bukkit.entity.Player;
 import org.bukkit.plugin.Plugin;
 import org.bukkit.scheduler.BukkitRunnable;
+import org.bukkit.scoreboard.Criteria;
 import org.bukkit.scoreboard.DisplaySlot;
 import org.bukkit.scoreboard.Objective;
 import org.bukkit.scoreboard.Scoreboard;
@@ -74,9 +76,9 @@ public class SimpleScoreboard {
         String s = (title.length() > 16 ? title.substring(0, 15) : title);
         Objective obj = scoreboard.getObjective(s);
         if (obj == null) {
-            obj = scoreboard.registerNewObjective(s, "dummy");
+            obj = scoreboard.registerNewObjective(s, Criteria.DUMMY, LegacyText.toComponent(title));
         }
-        obj.setDisplayName(title);
+        obj.displayName(LegacyText.toComponent(title));
         obj.setDisplaySlot(DisplaySlot.SIDEBAR);
 
         for (int i = 0; i < scores.size(); i++) {
