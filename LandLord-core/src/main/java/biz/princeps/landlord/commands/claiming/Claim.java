@@ -357,6 +357,11 @@ public class Claim extends LandlordCommand {
             );
         }
 
+        lm.sendMessage(player, lm.getString(player, "Commands.Claim.success")
+                .replace("%chunk%", claim.getName())
+                .replace("%location%", wg.formatLocation(chunk))
+                .replace("%world%", chunk.getWorld().getName()));
+
         if (plugin.getConfig().getBoolean("Particles.claim.enabled"))
             claim.highlightLand(chunk, player,
                     Particle.valueOf(plugin.getConfig().getString("Particles.claim.particle").toUpperCase()));

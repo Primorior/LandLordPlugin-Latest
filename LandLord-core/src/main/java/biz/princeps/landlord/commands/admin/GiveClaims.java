@@ -89,8 +89,10 @@ public class GiveClaims extends LandlordCommand {
                     issuer.sendUsage();
                     return;
                 }
-                // This variant hands out free claims, so it requires an admin permission and a positive amount
-                if (amount <= 0 || !issuer.isPlayer() || !issuer.getPlayer().hasPermission("landlord.admin.giveclaims")) {
+                // This variant hands out free claims, so it requires a positive amount and, from players,
+                // an admin permission. Console is trusted.
+                if (amount <= 0 || (issuer.isPlayer()
+                        && !issuer.getPlayer().hasPermission("landlord.admin.giveclaims"))) {
                     issuer.sendUsage();
                     return;
                 }

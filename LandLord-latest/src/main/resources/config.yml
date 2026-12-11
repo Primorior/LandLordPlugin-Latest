@@ -819,5 +819,5 @@ worlds:
 EnableMetrics: true
 checkUpdatesPeriodically: true
 checkUpdateOnStart: true
-check-1-18-world-heights: true
+check-1-18-world-heights: false
 version: 35

@@ -252,7 +252,10 @@ public class ShopGUI extends AbstractGUI {
                             .replace("%number%", String.valueOf(delta))
                             .replace("%cost%", vault.format(cost)));
                 } else {
-                    // delta is negative, so it will subtract
+                    // delta is negative, so it will subtract; a negative cost refunds the seller
+                    if (cost < 0) {
+                        vault.give(p, cost * -1);
+                    }
                     plugin.getPlayerManager().get(p.getUniqueId()).addClaims(delta);
 
                     lm.sendMessage(p, lm.getString(p, "Shop.successSell")
