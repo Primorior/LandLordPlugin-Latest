@@ -241,7 +241,7 @@ public class AManage extends AbstractGUI {
                                     @Override
                                     public void run() {
                                         LandManageEvent landManageEvent = new LandManageEvent(player, land,
-                                                landFlag.getName(), !landFlag.getFriendStatus(), landFlag.getFriendStatus());
+                                                landFlag.getName(), !landFlag.getAllStatus(), landFlag.getAllStatus());
                                         plugin.getServer().getPluginManager().callEvent(landManageEvent);
                                     }
                                 }.runTask(plugin);

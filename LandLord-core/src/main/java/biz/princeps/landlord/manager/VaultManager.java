@@ -4,6 +4,7 @@ import biz.princeps.landlord.api.ILandLord;
 import biz.princeps.landlord.api.IVaultManager;
 import biz.princeps.landlord.api.Options;
 import net.milkbowl.vault.economy.Economy;
+import net.milkbowl.vault.economy.EconomyResponse;
 import org.bukkit.World;
 import org.bukkit.entity.Player;
 
@@ -48,12 +49,12 @@ public class VaultManager implements IVaultManager {
     @Override
     public void take(Player player, double amount) {
         if (playerWorldBased) {
-            economy.withdrawPlayer(player, player.getWorld().getName(), amount);
+            check(economy.withdrawPlayer(player, player.getWorld().getName(), amount), "withdraw", player.getName(), amount);
         } else {
             if (defaultBalance) {
-                economy.withdrawPlayer(player, amount);
+                check(economy.withdrawPlayer(player, amount), "withdraw", player.getName(), amount);
             } else {
-                economy.withdrawPlayer(player, worldBalance, amount);
+                check(economy.withdrawPlayer(player, worldBalance, amount), "withdraw", player.getName(), amount);
             }
         }
     }
@@ -61,12 +62,12 @@ public class VaultManager implements IVaultManager {
     @Override
     public void give(UUID id, double amount, World world) {
         if (playerWorldBased) {
-            economy.depositPlayer(plugin.getServer().getOfflinePlayer(id), world.getName(), amount);
+            check(economy.depositPlayer(plugin.getServer().getOfflinePlayer(id), world.getName(), amount), "deposit", id.toString(), amount);
         } else {
             if (defaultBalance) {
-                economy.depositPlayer(plugin.getServer().getOfflinePlayer(id), amount);
+                check(economy.depositPlayer(plugin.getServer().getOfflinePlayer(id), amount), "deposit", id.toString(), amount);
             } else {
-                economy.depositPlayer(plugin.getServer().getOfflinePlayer(id), worldBalance, amount);
+                check(economy.depositPlayer(plugin.getServer().getOfflinePlayer(id), worldBalance, amount), "deposit", id.toString(), amount);
             }
         }
     }
@@ -74,13 +75,20 @@ public class VaultManager implements IVaultManager {
     @Override
     public void give(Player player, double amount) {
         if (playerWorldBased) {
-            economy.depositPlayer(player, player.getWorld().getName(), amount);
+            check(economy.depositPlayer(player, player.getWorld().getName(), amount), "deposit", player.getName(), amount);
         } else {
             if (defaultBalance) {
-                economy.depositPlayer(player, amount);
+                check(economy.depositPlayer(player, amount), "deposit", player.getName(), amount);
             } else {
-                economy.depositPlayer(player, worldBalance, amount);
+                check(economy.depositPlayer(player, worldBalance, amount), "deposit", player.getName(), amount);
             }
+        }
+    }
+
+    private void check(EconomyResponse response, String operation, String target, double amount) {
+        if (response != null && !response.transactionSuccess()) {
+            plugin.getLogger().warning(() -> "Economy " + operation + " of " + amount + " for " + target
+                    + " failed: " + response.errorMessage);
         }
     }
 

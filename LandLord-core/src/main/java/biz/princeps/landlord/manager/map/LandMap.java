@@ -9,7 +9,6 @@ import org.bukkit.ChatColor;
 import org.bukkit.Chunk;
 import org.bukkit.entity.Player;
 
-import java.util.List;
 import java.util.Map;
 
 /**
@@ -162,15 +161,17 @@ public class LandMap {
         scoreboard = new SimpleScoreboard(plugin, header, p);
 
         scoreboard.scheduleUpdate(plugin, new Runnable() {
-            List<String> prev;
+            boolean hasRendered;
 
             @Override
             public void run() {
-                if (!update) {
-                    if (prev != null && currChunk.equals(mapViewer.getLocation().getChunk()) && currDir.equals(getPlayerDirection(mapViewer))) {
-                        return;
-                    }
+                // skip the rebuild when nothing relevant changed, unless an update was forced
+                if (hasRendered && !update
+                        && currChunk.equals(mapViewer.getLocation().getChunk())
+                        && currDir.equals(getPlayerDirection(mapViewer))) {
+                    return;
                 }
+                hasRendered = true;
                 update = false;
                 LandMap.this.updateMap();
                 scoreboard.reset();

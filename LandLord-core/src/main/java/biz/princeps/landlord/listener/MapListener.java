@@ -49,7 +49,7 @@ public class MapListener extends BasicListener {
         new BukkitRunnable() {
             @Override
             public void run() {
-                plugin.getMapManager().updateAll();
+                plugin.getMapManager().update(player.getUniqueId());
             }
         }.runTaskLater(plugin, 15L);
     }
