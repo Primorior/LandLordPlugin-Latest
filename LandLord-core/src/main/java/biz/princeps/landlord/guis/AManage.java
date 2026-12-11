@@ -470,6 +470,14 @@ public class AManage extends AbstractGUI {
                 List<Icon> icons = new ArrayList<>();
                 List<String> lore = lm.getStringList("Commands.Manage.AllowMob-spawning.toggleItem.description");
 
+                // A missing/empty toggleableMobs list would filter out every mob and leave the gui empty,
+                // which is almost certainly a broken config, so treat it as "every mob is toggleable"
+                boolean restrictMobs = !toggleMobs.isEmpty();
+                if (!restrictMobs) {
+                    plugin.getLogger().warning("Manage.mob-spawning.toggleableMobs is missing or empty in your config, "
+                            + "every mob will be toggleable in the mob spawning gui.");
+                }
+
                 MultiPagedGUI gui = new MultiPagedGUI(plugin, p, 5, title, icons, this) {
                     @Override
                     protected void generateStaticIcons() {
@@ -484,7 +492,7 @@ public class AManage extends AbstractGUI {
                             spreadIcon.addClickAction((p2) -> {
                                 for (IMob m : plugin.getMobManager().values()) {
                                     // Skip mob if its not in the list, because that means this mob should not be manageable
-                                    if (!toggleMobs.contains(m.getName()) || !canManageMob(m)) {
+                                    if ((restrictMobs && !toggleMobs.contains(m.getName())) || !canManageMob(m)) {
                                         continue;
                                     }
 
@@ -502,7 +510,7 @@ public class AManage extends AbstractGUI {
                 String titleMob = lm.getRawString("Commands.Manage.AllowMob-spawning.toggleItem.title");
                 for (IMob m : plugin.getMobManager().values()) {
                     // Skip mob if its not in the list, because that means this mob should not be manageable
-                    if (!toggleMobs.contains(m.getName()) || !canManageMob(m)) {
+                    if ((restrictMobs && !toggleMobs.contains(m.getName())) || !canManageMob(m)) {
                         continue;
                     }
 
@@ -534,6 +542,13 @@ public class AManage extends AbstractGUI {
                             }
                         }.runTaskAsynchronously(plugin);
                     });
+                }
+
+                if (icons.isEmpty()) {
+                    plugin.getLogger().warning("The mob spawning gui for " + player.getName()
+                            + " would be empty: " + plugin.getMobManager().values().size() + " mobs registered, "
+                            + toggleMobs.size() + " in Manage.mob-spawning.toggleableMobs. "
+                            + "Check that config section and the per-mob permissions.");
                 }
 
                 gui.display();
@@ -601,12 +616,14 @@ public class AManage extends AbstractGUI {
     /**
      * Checks whether the player is allowed to manage the given mob.
      * Bukkit only expands "x.*" wildcard permissions that are declared with children in plugin.yml, and the
-     * mob-spawning wildcard is not, so the wildcard node has to be checked explicitly. Without this, the mob gui
-     * stays empty for everyone.
+     * mob-spawning wildcard is not, so the wildcard node has to be checked explicitly. As a last resort the base
+     * mob-spawning permission counts as well, since the documented way to restrict single mobs is the
+     * toggleableMobs config list, not per-mob permissions (those were never grantable via the wildcard).
      */
     private boolean canManageMob(IMob mob) {
         return player.hasPermission(mob.getPermission())
-                || player.hasPermission("landlord.player.manage.mob-spawning.*");
+                || player.hasPermission("landlord.player.manage.mob-spawning.*")
+                || player.hasPermission("landlord.player.manage.mob-spawning");
     }
 
     private String formatMobState(boolean bool) {
