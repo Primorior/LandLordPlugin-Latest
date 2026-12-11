@@ -228,14 +228,30 @@ public class ShopGUI extends AbstractGUI {
 
             Icon confirm = new Icon(Skulls.CONFIRM.getSkull(plugin));
             confirm.addClickAction((p) -> {
+                // nothing selected, nothing to do
+                if (delta == 0) {
+                    return;
+                }
+
+                // Re-check the balance at click time, the gui may have been open while the balance changed
+                if (vault.getBalance(p) < cost) {
+                    lm.sendMessage(p, lm.getString(p, "Shop.notEnoughMoney")
+                            .replace("%number%", String.valueOf(delta))
+                            .replace("%cost%", vault.format(cost)));
+                    return;
+                }
+
                 if (delta > 0) {
+                    if (cost < 0) {
+                        // defensive: a negative price would hand out money instead of taking it
+                        return;
+                    }
                     vault.take(p, cost);
                     plugin.getPlayerManager().get(p.getUniqueId()).addClaims(delta);
                     lm.sendMessage(p, lm.getString(p, "Shop.successBuy")
                             .replace("%number%", String.valueOf(delta))
                             .replace("%cost%", vault.format(cost)));
                 } else {
-                    vault.give(p, cost * -1);
                     // delta is negative, so it will subtract
                     plugin.getPlayerManager().get(p.getUniqueId()).addClaims(delta);
 

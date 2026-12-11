@@ -79,6 +79,14 @@ public class Advertise extends LandlordCommand {
             return;
         }
 
+        // Negative prices would pay the buyer instead of charging him (withdraw with a negative amount is a
+        // deposit in most economy implementations), zero would give the land away, NaN/Infinity would make it
+        // unbuable. -1 marks a land as not advertised.
+        if (price <= 0 || Double.isNaN(price) || Double.isInfinite(price)) {
+            lm.sendMessage(player, lm.getString(player, "Commands.Advertise.notOwnFreeLand"));
+            return;
+        }
+
         iOwnedLand.setPrice(price);
 
         lm.sendMessage(player, lm.getString(player, "Commands.Advertise.success")

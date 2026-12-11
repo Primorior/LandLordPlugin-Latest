@@ -52,6 +52,12 @@ public class GiveClaims extends LandlordCommand {
                     return;
                 }
 
+                if (amount <= 0) {
+                    // negative amounts would remove claims, zero does nothing
+                    issuer.sendUsage();
+                    return;
+                }
+
                 Player player = plugin.getServer().getPlayer(target);
                 if (player != null) {
                     if (checkPermission(player, amount)) {
@@ -83,6 +89,11 @@ public class GiveClaims extends LandlordCommand {
                     issuer.sendUsage();
                     return;
                 }
+                // This variant hands out free claims, so it requires an admin permission and a positive amount
+                if (amount <= 0 || !issuer.isPlayer() || !issuer.getPlayer().hasPermission("landlord.admin.giveclaims")) {
+                    issuer.sendUsage();
+                    return;
+                }
                 if (plugin.getServer().getPlayer(target) != null) {
                     addClaims(issuer, target, amount);
 
@@ -94,6 +105,11 @@ public class GiveClaims extends LandlordCommand {
                 try {
                     amount = args.getInt(0);
                 } catch (Exception e) {
+                    issuer.sendUsage();
+                    return;
+                }
+                // negative amounts would remove claims, zero does nothing
+                if (amount <= 0) {
                     issuer.sendUsage();
                     return;
                 }

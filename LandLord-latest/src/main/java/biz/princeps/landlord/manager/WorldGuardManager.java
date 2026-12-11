@@ -78,6 +78,14 @@ public class WorldGuardManager extends AWorldGuardManager {
     }
 
     /**
+     * Moves a cached land to the new owner's index after an owner change (e.g. buyup). Without this,
+     * getRegionCount served by the cache stays stale and claim limits can be bypassed.
+     */
+    public void updateCachedOwner(IOwnedLand land, UUID oldOwner) {
+        this.cache.updateOwner(land, oldOwner);
+    }
+
+    /**
      * Claims a chunk for a player in worldguard by selecting points according to configuration.
      */
     @Override

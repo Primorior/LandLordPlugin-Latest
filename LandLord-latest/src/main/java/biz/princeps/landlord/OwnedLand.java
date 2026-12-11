@@ -99,8 +99,15 @@ public class OwnedLand extends AOwnedLand {
 
     @Override
     public void replaceOwner(UUID uuid) {
+        UUID oldOwner = getOwner();
         region.getOwners().clear();
         region.getOwners().addPlayer(uuid);
+
+        // Keep the player index of the land cache consistent, otherwise the buyer's region count does not
+        // increase and the old owner keeps a phantom land, which allows bypassing claim limits.
+        if (oldOwner != null && !oldOwner.equals(uuid) && plugin.getWGManager() instanceof WorldGuardManager) {
+            ((WorldGuardManager) plugin.getWGManager()).updateCachedOwner(this, oldOwner);
+        }
     }
 
     @Override
@@ -193,6 +200,8 @@ public class OwnedLand extends AOwnedLand {
         if (flag == null) {
             Set<EntityType> entityTypes = Sets.newHashSet(EntityType.REGISTRY.get(mob.getName().toLowerCase()));
             region.setFlag(Flags.DENY_SPAWN, entityTypes);
+            // mark dirty as well, otherwise the freshly set flag set is not persisted
+            region.setDirty(true);
             return;
         }
 

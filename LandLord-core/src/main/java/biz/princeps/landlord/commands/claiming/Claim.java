@@ -25,6 +25,7 @@ import org.bukkit.entity.Player;
 import org.bukkit.scheduler.BukkitRunnable;
 
 import java.util.Map;
+import java.util.UUID;
 
 /**
  * Project: LandLord
@@ -243,8 +244,28 @@ public class Claim extends LandlordCommand {
                                      String originalOwner) {
         Chunk chunk = ol.getChunk();
 
-        vault.take(player, costForBuyer);
-        vault.give(ol.getOwner(), payBackForInactive, player.getWorld());
+        // Re-validate after the confirmation dialog: the land may have been bought up or unclaimed by someone
+        // else in the meantime, otherwise two buyers can pay for the same land
+        IOwnedLand current = wg.getRegion(chunk);
+        if (current == null || !current.isOwner(ol.getOwner())) {
+            lm.sendMessage(player, lm.getString(player, "Commands.Claim.aborted"));
+            return;
+        }
+
+        // negative costs would hand out money instead of taking it
+        if (costForBuyer < 0 || payBackForInactive < 0) {
+            plugin.getLogger().warning("Refusing buyup of " + ol.getName() + " with negative cost ("
+                    + costForBuyer + "/" + payBackForInactive + "), check the cost configuration.");
+            lm.sendMessage(player, lm.getString(player, "Commands.Claim.aborted"));
+            return;
+        }
+
+        if (Options.isVaultEnabled()) {
+            vault.take(player, costForBuyer);
+            if (payBackForInactive > 0) {
+                vault.give(ol.getOwner(), payBackForInactive, player.getWorld());
+            }
+        }
 
         ol.replaceOwner(player.getUniqueId());
         lm.sendMessage(player, lm.getString(player, "Commands.Claim.boughtUp")
@@ -269,29 +290,40 @@ public class Claim extends LandlordCommand {
 
 
     private void performAdvertisedClaim(Player player, IOwnedLand ol) {
+        // Re-validate after the confirmation dialog: the land may have been bought by someone else or taken off
+        // the market in the meantime, otherwise two buyers can pay for the same land
+        double price = ol.getPrice();
+        if (ol.isOwner(player.getUniqueId()) || price < 0) {
+            lm.sendMessage(player, lm.getString(player, "Commands.Claim.aborted"));
+            return;
+        }
+
+        UUID originalOwner = ol.getOwner();
         Chunk chunk = ol.getChunk();
 
-        vault.take(player, ol.getPrice());
-        vault.give(ol.getOwner(), ol.getPrice(), player.getWorld());
-        Player pp = plugin.getServer().getPlayer(ol.getOwner());
+        vault.take(player, price);
+        vault.give(originalOwner, price, player.getWorld());
 
         ol.replaceOwner(player.getUniqueId());
+        // Unset the price flag right away: if anything below fails, the land must not stay buyable,
+        // otherwise the next buyer pays again for an already sold land
+        ol.setPrice(-1);
 
         lm.sendMessage(player, lm.getString(player, "Commands.Claim.success")
                 .replace("%chunk%", ol.getName())
                 .replace("%location%", wg.formatLocation(chunk))
                 .replace("%world%", chunk.getWorld().getName()));
 
-        if (pp.isOnline()) {
+        Player pp = plugin.getServer().getPlayer(originalOwner);
+        if (pp != null && pp.isOnline()) {
             lm.sendMessage(pp, lm.getString(pp, "Commands.Claim.p2pSuccess")
                     .replace("%player%", player.getName())
                     .replace("%chunk%", ol.getName())
                     .replace("%location%", wg.formatLocation(chunk))
                     .replace("%world%", chunk.getWorld().getName())
-                    .replace("%price%", vault.format(ol.getPrice())));
+                    .replace("%price%", vault.format(price)));
         }
 
-        ol.setPrice(-1);
         ol.highlightLand(chunk, player,
                 Particle.valueOf(plugin.getConfig().getString("Particles.claim.particle").toUpperCase()));
         plugin.getMapManager().updateAll();
@@ -301,6 +333,21 @@ public class Claim extends LandlordCommand {
     }
 
     private void performNormalClaim(Player player, Chunk chunk, double calculatedCost, String landName) {
+        // Re-validate after the confirmation dialog: someone else may have claimed this chunk in the meantime.
+        // Without this check, wg.claim would silently overwrite the existing region including owner and flags,
+        // while the previous claimer already paid for it.
+        if (wg.getRegion(chunk) != null) {
+            lm.sendMessage(player, lm.getString(player, "Commands.Claim.notAllowed"));
+            return;
+        }
+
+        IOwnedLand claim = wg.claim(chunk, player.getUniqueId());
+        if (claim == null) {
+            lm.sendMessage(player, lm.getString(player, "Commands.Claim.notAllowed"));
+            return;
+        }
+
+        // Charge only after the claim succeeded, this avoids refund paths entirely
         if (Options.isVaultEnabled() && calculatedCost > 0) {
             vault.take(player, calculatedCost);
             lm.sendMessage(player, lm.getString(player, "Commands.Claim.moneyTook")
@@ -309,13 +356,6 @@ public class Claim extends LandlordCommand {
                     .replace("%location%", wg.formatLocation(chunk))
             );
         }
-
-        IOwnedLand claim = wg.claim(chunk, player.getUniqueId());
-
-        lm.sendMessage(player, lm.getString(player, "Commands.Claim.success")
-                .replace("%chunk%", claim.getName())
-                .replace("%location%", wg.formatLocation(chunk))
-                .replace("%world%", chunk.getWorld().getName()));
 
         if (plugin.getConfig().getBoolean("Particles.claim.enabled"))
             claim.highlightLand(chunk, player,

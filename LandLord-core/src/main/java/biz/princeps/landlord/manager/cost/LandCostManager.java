@@ -27,6 +27,9 @@ public class LandCostManager extends ACostManager {
         if (x < free)
             return 0;
 
-        return JavaUtils.round(strategy.calculate(x), 2);
+        double cost = JavaUtils.round(strategy.calculate(x), 2);
+        // Depending on the configured parameters, some strategies can produce negative values for high x.
+        // Negative costs would hand out money instead of taking it, so clamp them to zero.
+        return Math.max(0, cost);
     }
 }

@@ -47,8 +47,31 @@ public class LandCache {
     public void remove(String name) {
         IOwnedLand toRemove = indexLandname.get(name);
 
-        indexPlayer.get(toRemove.getOwner()).remove(toRemove);
+        if (toRemove.getOwner() != null) {
+            Set<IOwnedLand> lands = indexPlayer.get(toRemove.getOwner());
+            if (lands != null) {
+                lands.remove(toRemove);
+            }
+        }
         indexWorld.get(toRemove.getWorld()).remove(toRemove);
         indexLandname.remove(name);
+    }
+
+    /**
+     * Moves a land from the old owner's index to the current owner's one. Call this whenever the owner of a
+     * cached land changed (e.g. buyup), otherwise claim limit checks served by this cache stay stale.
+     *
+     * @param land     the cached land whose owner changed
+     * @param oldOwner the owner the land had before the change
+     */
+    public void updateOwner(IOwnedLand land, UUID oldOwner) {
+        if (oldOwner != null) {
+            Set<IOwnedLand> oldLands = indexPlayer.get(oldOwner);
+            if (oldLands != null) {
+                oldLands.remove(land);
+            }
+        }
+        indexPlayer.computeIfAbsent(land.getOwner(), uuid -> Sets.newHashSet())
+                .add(land);
     }
 }
