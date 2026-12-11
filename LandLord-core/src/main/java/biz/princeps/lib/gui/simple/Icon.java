@@ -1,5 +1,6 @@
 package biz.princeps.lib.gui.simple;
 
+import biz.princeps.lib.util.LegacyText;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.inventory.meta.ItemMeta;
 
@@ -29,18 +30,18 @@ public class Icon {
 
     public Icon setName(String name) {
         ItemMeta meta = itemStack.getItemMeta();
-        meta.setDisplayName(name);
+        meta.displayName(LegacyText.toComponent(name));
         itemStack.setItemMeta(meta);
         return this;
     }
 
     public List<String> getLore() {
-        return itemStack.getItemMeta().getLore();
+        return LegacyText.toLegacy(itemStack.getItemMeta().lore());
     }
 
     public Icon setLore(List<String> lore) {
         ItemMeta meta = itemStack.getItemMeta();
-        meta.setLore(lore);
+        meta.lore(LegacyText.toComponents(lore));
         itemStack.setItemMeta(meta);
         return this;
     }

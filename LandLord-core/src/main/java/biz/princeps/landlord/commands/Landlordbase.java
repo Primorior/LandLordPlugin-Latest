@@ -1,5 +1,6 @@
 package biz.princeps.landlord.commands;
 
+import biz.princeps.lib.util.LegacyText;
 import biz.princeps.landlord.api.ILandLord;
 import biz.princeps.landlord.api.ILangManager;
 import biz.princeps.landlord.api.Options;
@@ -45,7 +46,6 @@ import biz.princeps.lib.command.MainCommand;
 import biz.princeps.lib.command.Properties;
 import biz.princeps.lib.command.SubCommand;
 import com.google.common.collect.Sets;
-import org.bukkit.ChatColor;
 import org.bukkit.World;
 import org.bukkit.command.CommandSender;
 import org.bukkit.entity.Player;
@@ -290,7 +290,7 @@ public class Landlordbase extends MainCommand {
                 .setNextString(lm.getRawString("Commands.Help.next"))
                 .setPreviousString(lm.getRawString("Commands.Help.previous"))
                 .setCommand(plugin.getConfig().getString("CommandSettings.Main.name"), argsN).build();
-        plugin.getUtilsManager().sendBasecomponent(properties.getPlayer(), msg.create());
+        plugin.getUtilsManager().sendComponent(properties.getPlayer(), msg.create());
     }
 
     @SuppressWarnings({"synthetic-access", "InnerClassMayBeStatic"})
@@ -329,7 +329,7 @@ public class Landlordbase extends MainCommand {
         public void onCommand(Properties properties, Arguments arguments) {
             String msg = plugin.getLangManager().getTag() + " &aLandLord version: &7%version%"
                     .replace("%version%", plugin.getPluginMeta().getVersion());
-            properties.sendMessage(ChatColor.translateAlternateColorCodes('&', msg));
+            properties.sendMessage(LegacyText.normalize(msg));
         }
     }
 

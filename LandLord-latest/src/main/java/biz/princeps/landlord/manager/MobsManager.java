@@ -22,7 +22,9 @@ public class MobsManager implements IMobManager {
     public MobsManager(ILandLord plugin) {
         this.plugin = plugin;
         // https://minecraft.fandom.com/wiki/Data_version
-        this.currentDataVersion = plugin.getServer().getUnsafe().getDataVersion();
+        // Server.getUnsafe is deprecated, but it is the only API exposing the world data version
+        @SuppressWarnings("deprecation") int dataVersion = plugin.getServer().getUnsafe().getDataVersion();
+        this.currentDataVersion = dataVersion;
 
         registerDefaultEntities();
 

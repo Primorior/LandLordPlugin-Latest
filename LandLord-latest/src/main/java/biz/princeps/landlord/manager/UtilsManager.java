@@ -1,7 +1,7 @@
 package biz.princeps.landlord.manager;
 
 import biz.princeps.landlord.api.IUtilsManager;
-import net.md_5.bungee.api.chat.BaseComponent;
+import net.kyori.adventure.text.Component;
 import org.bukkit.Location;
 import org.bukkit.Material;
 import org.bukkit.entity.Player;
@@ -14,8 +14,8 @@ import org.bukkit.entity.Player;
 public class UtilsManager implements IUtilsManager {
 
     @Override
-    public void sendBasecomponent(Player player, BaseComponent[] message) {
-        player.spigot().sendMessage(message);
+    public void sendComponent(Player player, Component message) {
+        player.sendMessage(message);
     }
 
     @Override

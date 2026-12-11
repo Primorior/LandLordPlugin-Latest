@@ -1,5 +1,7 @@
 package biz.princeps.landlord.commands.homes;
 
+import net.kyori.adventure.text.event.ClickEvent;
+import biz.princeps.lib.util.LegacyText;
 import biz.princeps.landlord.api.ILandLord;
 import biz.princeps.landlord.api.Options;
 import biz.princeps.landlord.commands.LandlordCommand;
@@ -11,8 +13,6 @@ import biz.princeps.lib.exception.ArgumentsOutOfBoundsException;
 import biz.princeps.lib.util.CommandDelayManager;
 import com.google.common.collect.Sets;
 import io.papermc.lib.PaperLib;
-import net.md_5.bungee.api.chat.ClickEvent;
-import net.md_5.bungee.api.chat.ComponentBuilder;
 import org.bukkit.Location;
 import org.bukkit.entity.Player;
 import org.bukkit.scheduler.BukkitRunnable;
@@ -110,10 +110,9 @@ public class Home extends LandlordCommand {
         }
 
         if (toGo == null) {
-            ComponentBuilder builder = new ComponentBuilder(lm.getString(player, "Commands.Home.noHome"));
-            builder.event(new ClickEvent(ClickEvent.Action.RUN_COMMAND, PrincepsLib.getCommandManager()
-                    .getCommand(Landlordbase.class).getCommandString(SetHome.class)));
-            plugin.getUtilsManager().sendBasecomponent(player, builder.create());
+            plugin.getUtilsManager().sendComponent(player, LegacyText.toComponent(lm.getString(player, "Commands.Home.noHome"))
+                    .clickEvent(ClickEvent.runCommand(PrincepsLib.getCommandManager()
+                            .getCommand(Landlordbase.class).getCommandString(SetHome.class))));
             return;
         }
 

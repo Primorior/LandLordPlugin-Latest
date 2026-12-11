@@ -1,5 +1,6 @@
 package biz.princeps.landlord.items;
 
+import biz.princeps.lib.util.LegacyText;
 import biz.princeps.landlord.api.ILandLord;
 import biz.princeps.landlord.api.IOwnedLand;
 import biz.princeps.lib.item.AbstractItem;
@@ -41,8 +42,8 @@ public class Maitem extends AbstractItem {
         String name = plugin.getLangManager().getRawString("MaItem.itemname");
 
         ItemMeta meta = STACK.getItemMeta();
-        meta.setDisplayName(name);
-        meta.setLore(lore);
+        meta.displayName(LegacyText.toComponent(name));
+        meta.lore(LegacyText.toComponents(lore));
         STACK.setItemMeta(meta);
     }
 

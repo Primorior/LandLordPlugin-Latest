@@ -190,7 +190,7 @@ public class ListLands extends LandlordCommand {
                         new BukkitRunnable() {
                             @Override
                             public void run() {
-                                plugin.getUtilsManager().sendBasecomponent(sender, message.create());
+                                plugin.getUtilsManager().sendComponent(sender, message.create());
                             }
                         }.runTask(plugin);
                     }

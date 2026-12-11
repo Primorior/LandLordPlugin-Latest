@@ -5,7 +5,6 @@ import biz.princeps.landlord.api.IOwnedLand;
 import biz.princeps.landlord.api.IWorldGuardManager;
 import biz.princeps.landlord.util.MapConstants;
 import biz.princeps.landlord.util.SimpleScoreboard;
-import org.bukkit.ChatColor;
 import org.bukkit.Chunk;
 import org.bukkit.entity.Player;
 
@@ -216,17 +215,17 @@ public class LandMap {
 
                 if (land != null) {
                     if (land.getOwner().equals(p.getUniqueId())) {
-                        currSpot = ChatColor.GREEN + currSpot;
+                        currSpot = "§a" + currSpot;
                     } else if (land.isFriend(p.getUniqueId())) {
-                        currSpot = ChatColor.YELLOW + currSpot;
+                        currSpot = "§e" + currSpot;
                     } else {
-                        currSpot = ChatColor.RED + currSpot;
+                        currSpot = "§c" + currSpot;
                     }
                 } else {
                     if (currSpot.equals(cons.getAr()) || currSpot.equals(cons.getMi())) {
-                        currSpot = ChatColor.RESET + currSpot;
+                        currSpot = "§r" + currSpot;
                     } else {
-                        currSpot = ChatColor.GRAY + currSpot;
+                        currSpot = "§7" + currSpot;
                     }
                 }
                 row.append(currSpot);
@@ -236,21 +235,21 @@ public class LandMap {
         }
 
         if (yours.length() <= 25) {
-            mapRows[mapRows.length - 3] = ChatColor.GREEN + ownSymbol + "- " + yours;
+            mapRows[mapRows.length - 3] = "§a" + ownSymbol + "- " + yours;
         } else {
-            mapRows[mapRows.length - 3] = ChatColor.GREEN + ownSymbol + "- " + yours.substring(0, 25);
+            mapRows[mapRows.length - 3] = "§a" + ownSymbol + "- " + yours.substring(0, 25);
         }
 
         if (friends.length() <= 25) {
-            mapRows[mapRows.length - 2] = ChatColor.YELLOW + friendsSymbol + "- " + friends;
+            mapRows[mapRows.length - 2] = "§e" + friendsSymbol + "- " + friends;
         } else {
-            mapRows[mapRows.length - 2] = ChatColor.YELLOW + friendsSymbol + "- " + friends.substring(0, 25);
+            mapRows[mapRows.length - 2] = "§e" + friendsSymbol + "- " + friends.substring(0, 25);
         }
 
         if (others.length() <= 25) {
-            mapRows[mapRows.length - 1] = ChatColor.RED + foreignSymbol + "- " + others;
+            mapRows[mapRows.length - 1] = "§c" + foreignSymbol + "- " + others;
         } else {
-            mapRows[mapRows.length - 1] = ChatColor.RED + foreignSymbol + "- " + others.substring(0, 25);
+            mapRows[mapRows.length - 1] = "§c" + foreignSymbol + "- " + others.substring(0, 25);
         }
 
         return mapRows;

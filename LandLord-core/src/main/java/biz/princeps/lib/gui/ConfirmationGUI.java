@@ -1,5 +1,6 @@
 package biz.princeps.lib.gui;
 
+import biz.princeps.lib.util.LegacyText;
 import biz.princeps.lib.PrincepsLib;
 import biz.princeps.lib.crossversion.MaterialProxy;
 import biz.princeps.lib.gui.simple.AbstractGUI;
@@ -38,13 +39,13 @@ public class ConfirmationGUI extends AbstractGUI {
     protected void create() {
         ItemStack item = MaterialProxy.GREEN_WOOL.crossVersion();
         ItemMeta meta = item.getItemMeta();
-        meta.setDisplayName(confirm);
+        meta.displayName(LegacyText.toComponent(confirm));
         item.setItemMeta(meta);
         this.setIcon(0, new Icon(item).addClickAction(onAccept));
 
         ItemStack item2 = MaterialProxy.RED_WOOL.crossVersion();
         ItemMeta meta2 = item2.getItemMeta();
-        meta2.setDisplayName(decline);
+        meta2.displayName(LegacyText.toComponent(decline));
         item2.setItemMeta(meta2);
         this.setIcon(8, new Icon(item2).addClickAction(onDecline));
     }

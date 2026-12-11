@@ -1,11 +1,11 @@
 package biz.princeps.lib.chat;
 
-import net.md_5.bungee.api.ChatColor;
-import net.md_5.bungee.api.chat.BaseComponent;
-import net.md_5.bungee.api.chat.ClickEvent;
-import net.md_5.bungee.api.chat.ComponentBuilder;
-import net.md_5.bungee.api.chat.TextComponent;
+import biz.princeps.lib.util.LegacyText;
+import net.kyori.adventure.text.Component;
+import net.kyori.adventure.text.event.ClickEvent;
+import net.kyori.adventure.text.JoinConfiguration;
 
+import java.util.ArrayList;
 import java.util.List;
 
 /**
@@ -19,7 +19,7 @@ public class MultiPagedComponentMessage {
 
     private final String header;
     private final int perSite;
-    private final List<BaseComponent> elements;
+    private final List<Component> elements;
     private final String previous;
     private final String next;
 
@@ -34,7 +34,7 @@ public class MultiPagedComponentMessage {
      * obj3
      * ... perSite
      */
-    public MultiPagedComponentMessage(String command, String header, int perSite, List<BaseComponent> elements, String previous, String next, int pointer) {
+    public MultiPagedComponentMessage(String command, String header, int perSite, List<Component> elements, String previous, String next, int pointer) {
         this.command = command;
         this.header = header;
         this.perSite = perSite;
@@ -44,49 +44,31 @@ public class MultiPagedComponentMessage {
         this.pointer = pointer;
     }
 
-    public BaseComponent[] create() {
+    public Component create() {
         int siteNumberToDisplay = pointer;
+        List<Component> parts = new ArrayList<>();
+        parts.add(LegacyText.toComponent(header));
 
-        int var = 2;
-        if (siteNumberToDisplay > 0 && (siteNumberToDisplay < Math.ceil((double) elements.size() / (double) perSite) - 1))
-            var = 3;
-
-        BaseComponent[] components = new BaseComponent[var + perSite];
-        components[0] = new TextComponent(format(header) + "\n");
-
-        int count = 1;
         for (int i = siteNumberToDisplay * perSite; i < (siteNumberToDisplay + 1) * perSite; i++) {
             if (i < elements.size()) {
-                TextComponent cp = (TextComponent) elements.get(i);
-                cp.setText(cp.getText() + "\n");
-                components[count] = cp;
-                count++;
+                parts.add(elements.get(i));
             }
         }
 
         pointer = siteNumberToDisplay;
         String cmd = command + " ";
 
-        ComponentBuilder builder = new ComponentBuilder("");
-
         if (siteNumberToDisplay > 0) {
-            builder.append(ChatColor.translateAlternateColorCodes('&', previous)).event(new ClickEvent(ClickEvent.Action.RUN_COMMAND, cmd + --pointer));
+            parts.add(LegacyText.toComponent(previous)
+                    .clickEvent(ClickEvent.runCommand(cmd + --pointer)));
         }
         pointer = siteNumberToDisplay;
 
         if (siteNumberToDisplay < Math.ceil((double) elements.size() / (double) perSite) - 1) {
-            builder.append(ChatColor.translateAlternateColorCodes('&', next)).event(new ClickEvent(ClickEvent.Action.RUN_COMMAND, cmd + ++pointer));
+            parts.add(LegacyText.toComponent(next)
+                    .clickEvent(ClickEvent.runCommand(cmd + ++pointer)));
         }
-
-        components[1 + perSite] = builder.create()[1];
-
-        if (var == 3)
-            components[2 + perSite] = builder.create()[2];
-        return components;
-    }
-
-    private String format(String header) {
-        return ChatColor.translateAlternateColorCodes('&', header);
+        return Component.join(JoinConfiguration.separator(Component.text("\n")), parts);
     }
 
 
@@ -95,12 +77,12 @@ public class MultiPagedComponentMessage {
         private String command;
         private String header;
         private int perSite;
-        private List<BaseComponent> elements;
+        private List<Component> elements;
         private String previous, next;
 
         private int pointer;
 
-        public Builder(int perSite, List<BaseComponent> elements) {
+        public Builder(int perSite, List<Component> elements) {
             this.perSite = perSite;
             this.elements = elements;
         }
@@ -118,7 +100,7 @@ public class MultiPagedComponentMessage {
             return this;
         }
 
-        public Builder setElements(List<BaseComponent> elements) {
+        public Builder setElements(List<Component> elements) {
             this.elements = elements;
             return this;
         }

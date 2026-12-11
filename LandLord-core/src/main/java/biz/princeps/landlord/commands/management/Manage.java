@@ -1,5 +1,6 @@
 package biz.princeps.landlord.commands.management;
 
+import biz.princeps.lib.util.LegacyText;
 import biz.princeps.landlord.api.ILandLord;
 import biz.princeps.landlord.api.IOwnedLand;
 import biz.princeps.landlord.api.IWorldGuardManager;
@@ -11,7 +12,6 @@ import biz.princeps.lib.command.Arguments;
 import biz.princeps.lib.command.Properties;
 import biz.princeps.lib.exception.ArgumentsOutOfBoundsException;
 import com.google.common.collect.Sets;
-import org.bukkit.ChatColor;
 import org.bukkit.entity.Player;
 
 import java.util.ArrayList;
@@ -165,7 +165,7 @@ public class Manage extends LandlordCommand {
         for (int i = casy; i < args.length; i++) {
             sb.append(args[i]).append(" ");
         }
-        String newmsg = ChatColor.translateAlternateColorCodes('&', sb.toString());
+        String newmsg = LegacyText.normalize(sb.toString());
 
         if (newmsg.isEmpty()) {
             newmsg = lm.getRawString("Alerts.defaultGreeting");
@@ -195,7 +195,7 @@ public class Manage extends LandlordCommand {
         for (int i = casy; i < args.length; i++) {
             sb.append(args[i]).append(" ");
         }
-        String newmsg = ChatColor.translateAlternateColorCodes('&', sb.toString());
+        String newmsg = LegacyText.normalize(sb.toString());
 
         if (newmsg.isEmpty()) {
             newmsg = lm.getRawString("Alerts.defaultFarewell");

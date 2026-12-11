@@ -1,5 +1,8 @@
 package biz.princeps.landlord.guis;
 
+import net.kyori.adventure.text.Component;
+import net.kyori.adventure.text.event.ClickEvent;
+import biz.princeps.lib.util.LegacyText;
 import biz.princeps.landlord.api.ILLFlag;
 import biz.princeps.landlord.api.ILandLord;
 import biz.princeps.landlord.api.ILangManager;
@@ -20,8 +23,6 @@ import biz.princeps.lib.gui.ConfirmationGUI;
 import biz.princeps.lib.gui.MultiPagedGUI;
 import biz.princeps.lib.gui.simple.AbstractGUI;
 import biz.princeps.lib.gui.simple.Icon;
-import net.md_5.bungee.api.chat.ClickEvent;
-import net.md_5.bungee.api.chat.ComponentBuilder;
 import org.bukkit.Material;
 import org.bukkit.OfflinePlayer;
 import org.bukkit.configuration.ConfigurationSection;
@@ -277,21 +278,21 @@ public class AManage extends AbstractGUI {
             icon.setLore(formatList(greetDesc, "%var%", currentGreet));
             icon.addClickAction(((p) -> {
                 p.closeInventory();
-                ComponentBuilder builder = new ComponentBuilder(lm.getString(player, "Commands.Manage.SetGreet.clickMsg"));
+                Component message = LegacyText.toComponent(lm.getString(player, "Commands.Manage.SetGreet.clickMsg"));
 
                 switch (manageMode) {
                     case ALL:
-                        builder.event(new ClickEvent(ClickEvent.Action.SUGGEST_COMMAND, managecmd + " setgreetall "));
+                        message = message.clickEvent(ClickEvent.suggestCommand(managecmd + " setgreetall "));
                         break;
                     case MULTI:
-                        builder.event(new ClickEvent(ClickEvent.Action.SUGGEST_COMMAND, managecmd + " multisetgreet " + multiMode + " " + radius));
+                        message = message.clickEvent(ClickEvent.suggestCommand(managecmd + " multisetgreet " + multiMode + " " + radius));
                         break;
                     case ONE:
-                        builder.event(new ClickEvent(ClickEvent.Action.SUGGEST_COMMAND, managecmd + " setgreet "));
+                        message = message.clickEvent(ClickEvent.suggestCommand(managecmd + " setgreet "));
                         break;
                 }
 
-                plugin.getUtilsManager().sendBasecomponent(p, builder.create());
+                plugin.getUtilsManager().sendComponent(p, message);
             }));
             this.setIcon(position++, icon);
         }
@@ -308,21 +309,21 @@ public class AManage extends AbstractGUI {
             icon.setLore(formatList(farewellDesc, "%var%", currentFarewell));
             icon.addClickAction(((p) -> {
                 p.closeInventory();
-                ComponentBuilder builder = new ComponentBuilder(lm.getString(player, "Commands.Manage.SetFarewell.clickMsg"));
+                Component message = LegacyText.toComponent(lm.getString(player, "Commands.Manage.SetFarewell.clickMsg"));
 
                 switch (manageMode) {
                     case ALL:
-                        builder.event(new ClickEvent(ClickEvent.Action.SUGGEST_COMMAND, managecmd + " setfarewellall "));
+                        message = message.clickEvent(ClickEvent.suggestCommand(managecmd + " setfarewellall "));
                         break;
                     case MULTI:
-                        builder.event(new ClickEvent(ClickEvent.Action.SUGGEST_COMMAND, managecmd + " multisetfarewell " + multiMode + " " + radius));
+                        message = message.clickEvent(ClickEvent.suggestCommand(managecmd + " multisetfarewell " + multiMode + " " + radius));
                         break;
                     case ONE:
-                        builder.event(new ClickEvent(ClickEvent.Action.SUGGEST_COMMAND, managecmd + " setfarewell "));
+                        message = message.clickEvent(ClickEvent.suggestCommand(managecmd + " setfarewell "));
                         break;
                 }
 
-                plugin.getUtilsManager().sendBasecomponent(p, builder.create());
+                plugin.getUtilsManager().sendComponent(p, message);
             }));
             this.setIcon(position++, icon);
         }

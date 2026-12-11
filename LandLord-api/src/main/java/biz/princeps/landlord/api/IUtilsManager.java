@@ -1,6 +1,6 @@
 package biz.princeps.landlord.api;
 
-import net.md_5.bungee.api.chat.BaseComponent;
+import net.kyori.adventure.text.Component;
 import org.bukkit.Location;
 import org.bukkit.Material;
 import org.bukkit.entity.Player;
@@ -12,7 +12,7 @@ import org.bukkit.entity.Player;
  */
 public interface IUtilsManager {
 
-    void sendBasecomponent(Player player, BaseComponent[] message);
+    void sendComponent(Player player, Component message);
 
     void sendFakeBlockPacket(Player p, Location loc, Material mat);
 }

@@ -2,9 +2,8 @@ package biz.princeps.lib.chat;
 
 import biz.princeps.lib.PrincepsLib;
 import biz.princeps.lib.gui.simple.Action;
-import net.md_5.bungee.api.chat.ClickEvent;
-import net.md_5.bungee.api.chat.ComponentBuilder;
-import net.md_5.bungee.api.chat.TextComponent;
+import biz.princeps.lib.util.LegacyText;
+import net.kyori.adventure.text.event.ClickEvent;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
@@ -45,8 +44,7 @@ public class ConfirmationDialog {
     }
 
     public void display(Player p) {
-        p.spigot().sendMessage(new ComponentBuilder("").append(TextComponent.fromLegacyText(message))
-                .event(new ClickEvent(ClickEvent.Action.RUN_COMMAND, confirmCommand)).create());
+        p.sendMessage(LegacyText.toComponent(message).clickEvent(ClickEvent.runCommand(confirmCommand)));
         DialogHandler.addPlayer(p.getUniqueId(), this);
         runnable = new BukkitRunnable() {
             @Override

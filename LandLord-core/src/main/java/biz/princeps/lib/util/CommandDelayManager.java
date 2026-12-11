@@ -1,7 +1,7 @@
 package biz.princeps.lib.util;
 
+import biz.princeps.lib.util.LegacyText;
 import biz.princeps.lib.PrincepsLib;
-import net.md_5.bungee.api.ChatColor;
 import org.bukkit.Location;
 import org.bukkit.Particle;
 import org.bukkit.entity.Player;
@@ -61,7 +61,7 @@ public class CommandDelayManager implements Listener {
                     PrincepsLib.crossVersion().sendActionBar(p, "");
                     cancel();
                 } else {
-                    PrincepsLib.crossVersion().sendActionBar(p, ChatColor.translateAlternateColorCodes('&', getCountdown()).replace("%countdown%", "" + countdown));
+                    PrincepsLib.crossVersion().sendActionBar(p, LegacyText.normalize(getCountdown()).replace("%countdown%", "" + countdown));
                     countdown--;
                 }
             }
@@ -128,7 +128,7 @@ public class CommandDelayManager implements Listener {
             if (!this.hasTask(p.getUniqueId())) {
                 int delay = this.getDelay(command.toLowerCase());
                 e.setCancelled(true);
-                p.sendMessage(ChatColor.translateAlternateColorCodes('&', this.getDontMove()).replace("%time%", "" + delay));
+                p.sendMessage(LegacyText.normalize(this.getDontMove()).replace("%time%", "" + delay));
                 // Utils.displayHelix(p, delay);
 
                 int taskid = new BukkitRunnable() {
@@ -144,7 +144,7 @@ public class CommandDelayManager implements Listener {
                             cancel();
                         } else {
                             if (countdown % 4 == 0)
-                                getStuffManager().sendActionBar(p, ChatColor.translateAlternateColorCodes('&', getCountdown()).replace("%countdown%", "" + countdown / 4));
+                                getStuffManager().sendActionBar(p, LegacyText.normalize(getCountdown()).replace("%countdown%", "" + countdown / 4));
 
                             if (spawnParticles) {
                                 Location loc = p.getLocation();
@@ -175,7 +175,7 @@ public class CommandDelayManager implements Listener {
             if (this.hasTask(p.getUniqueId())) {
                 PrincepsLib.getPluginInstance().getServer().getScheduler().cancelTask(this.getTaskID(p.getUniqueId()));
                 this.removeTask(p.getUniqueId());
-                p.sendMessage(ChatColor.translateAlternateColorCodes('&', this.getYouMoved()));
+                p.sendMessage(LegacyText.normalize(this.getYouMoved()));
                 getStuffManager().sendActionBar(p, "");
             }
         }

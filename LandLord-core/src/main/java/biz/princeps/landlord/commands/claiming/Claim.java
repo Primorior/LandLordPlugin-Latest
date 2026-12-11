@@ -1,5 +1,9 @@
 package biz.princeps.landlord.commands.claiming;
 
+import net.kyori.adventure.text.event.ClickEvent;
+import net.kyori.adventure.text.format.NamedTextColor;
+import net.kyori.adventure.text.Component;
+import biz.princeps.lib.util.LegacyText;
 import biz.princeps.landlord.api.ClaimType;
 import biz.princeps.landlord.api.ILandLord;
 import biz.princeps.landlord.api.IOwnedLand;
@@ -16,9 +20,6 @@ import biz.princeps.lib.command.Arguments;
 import biz.princeps.lib.command.Properties;
 import com.google.common.collect.Sets;
 import io.papermc.lib.PaperLib;
-import net.md_5.bungee.api.ChatColor;
-import net.md_5.bungee.api.chat.ClickEvent;
-import net.md_5.bungee.api.chat.ComponentBuilder;
 import org.bukkit.Chunk;
 import org.bukkit.Particle;
 import org.bukkit.entity.Player;
@@ -435,14 +436,14 @@ public class Claim extends LandlordCommand {
             int claims = plugin.getPlayerManager().get(player.getUniqueId()).getClaims();
 
             if (regionCount >= claims) {
-                ComponentBuilder builder = new ComponentBuilder(lm.getString(player, "Commands.Claim.limit")
+                Component message = LegacyText.toComponent(lm.getString(player, "Commands.Claim.limit")
                         .replace("%regions%", regionCount + "")
                         .replace("%claims%", claims + ""))
-                        .color(ChatColor.YELLOW)
-                        .event(new ClickEvent(ClickEvent.Action.RUN_COMMAND, PrincepsLib.getCommandManager()
+                        .colorIfAbsent(NamedTextColor.YELLOW)
+                        .clickEvent(ClickEvent.runCommand(PrincepsLib.getCommandManager()
                                 .getCommand(Landlordbase.class).getCommandString(Shop.class)));
 
-                plugin.getUtilsManager().sendBasecomponent(player, builder.create());
+                plugin.getUtilsManager().sendComponent(player, message);
                 return false;
             }
             return true;

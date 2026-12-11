@@ -1,12 +1,12 @@
 package biz.princeps.landlord.protection;
 
+import biz.princeps.lib.util.LegacyText;
 import biz.princeps.landlord.api.ClaimHeightDefinition;
 import biz.princeps.landlord.api.ILandLord;
 import biz.princeps.landlord.api.IOwnedLand;
 import biz.princeps.landlord.api.IWorldGuardManager;
 import biz.princeps.landlord.api.tuple.Pair;
 import biz.princeps.lib.PrincepsLib;
-import org.bukkit.ChatColor;
 import org.bukkit.Chunk;
 import org.bukkit.Location;
 import org.bukkit.OfflinePlayer;
@@ -168,7 +168,7 @@ public abstract class AWorldGuardManager implements IWorldGuardManager {
         configString = configString.replace("%x%", x + "");
         configString = configString.replace("%z%", z + "");
 
-        return ChatColor.translateAlternateColorCodes('&', configString);
+        return LegacyText.normalize(configString);
     }
 
     @Override

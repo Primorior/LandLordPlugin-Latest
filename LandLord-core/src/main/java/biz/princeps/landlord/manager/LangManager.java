@@ -1,11 +1,10 @@
 package biz.princeps.landlord.manager;
 
+import biz.princeps.lib.util.LegacyText;
 import biz.princeps.landlord.api.ILandLord;
 import biz.princeps.landlord.api.ILangManager;
 import com.google.common.collect.Lists;
 import me.clip.placeholderapi.PlaceholderAPI;
-import net.md_5.bungee.api.ChatColor;
-import net.md_5.bungee.api.chat.TextComponent;
 import org.bukkit.command.CommandSender;
 import org.bukkit.configuration.InvalidConfigurationException;
 import org.bukkit.configuration.file.FileConfiguration;
@@ -68,13 +67,13 @@ public class LangManager implements ILangManager {
             plugin.getLogger().warning("Your language file " + filename + " seems to miss string '" + path + "'");
             return "MISSING STRING";
         } else {
-            return ChatColor.translateAlternateColorCodes('&', getTag() + " " + (parsePlaceholders ? PlaceholderAPI.setPlaceholders(player, message) : message));
+            return LegacyText.normalize(getTag() + " " + (parsePlaceholders ? PlaceholderAPI.setPlaceholders(player, message) : message));
         }
     }
 
     @Override
     public String getTag() {
-        return ChatColor.translateAlternateColorCodes('&', msg.getString("Tag"));
+        return LegacyText.normalize(msg.getString("Tag"));
     }
 
     @Override
@@ -88,7 +87,7 @@ public class LangManager implements ILangManager {
 
         List<String> finishedFormatting = new ArrayList<>();
         for (String s : message) {
-            finishedFormatting.add(ChatColor.translateAlternateColorCodes('&', s));
+            finishedFormatting.add(LegacyText.normalize(s));
         }
         return finishedFormatting;
     }
@@ -100,7 +99,7 @@ public class LangManager implements ILangManager {
             plugin.getLogger().warning("Your language file " + filename + " seems to miss string '" + path + "'");
             return "MISSING STRING";
         } else {
-            return ChatColor.translateAlternateColorCodes('&', message);
+            return LegacyText.normalize(message);
         }
     }
 
@@ -111,8 +110,7 @@ public class LangManager implements ILangManager {
         if (msg.equals("MISSING STRING") && plugin.getConfig().getBoolean("CommandSettings.Main.enableMissingStringWarning")) {
             player.sendMessage("§cThe string you are looking for does not exist. Please check the log for further information!");
         } else {
-            //I don't know why, but some messages are not sent correctly without TextComponent...
-            player.spigot().sendMessage(TextComponent.fromLegacyText(msg));
+            player.sendMessage(LegacyText.toComponent(msg));
         }
     }
 }

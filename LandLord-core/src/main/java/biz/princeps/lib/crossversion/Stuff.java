@@ -1,7 +1,6 @@
 package biz.princeps.lib.crossversion;
 
-import net.md_5.bungee.api.ChatMessageType;
-import net.md_5.bungee.api.chat.TextComponent;
+import biz.princeps.lib.util.LegacyText;
 import org.bukkit.Location;
 import org.bukkit.Particle;
 import org.bukkit.entity.Player;
@@ -17,7 +16,7 @@ public class Stuff {
     }
 
     public void sendActionBar(Player p, String text) {
-        p.spigot().sendMessage(ChatMessageType.ACTION_BAR, TextComponent.fromLegacyText(text));
+        p.sendActionBar(LegacyText.toComponent(text));
     }
 
     public void spawnPublicParticle(Location loc, Particle particle, int amount) {

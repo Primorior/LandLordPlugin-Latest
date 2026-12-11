@@ -1,8 +1,8 @@
 package biz.princeps.lib.gui;
 
+import biz.princeps.lib.util.LegacyText;
 import biz.princeps.lib.gui.simple.AbstractGUI;
 import biz.princeps.lib.gui.simple.Icon;
-import org.bukkit.ChatColor;
 import org.bukkit.Material;
 import org.bukkit.entity.Player;
 import org.bukkit.inventory.ItemStack;
@@ -68,7 +68,7 @@ public class MultiPagedGUI extends AbstractGUI {
     public List<Icon> filter(String filter) {
         List<Icon> filtered = new ArrayList<>();
         for (Icon icon : icons) {
-            if (icon.itemStack.getItemMeta().getDisplayName().contains(filter)) {
+            if (LegacyText.toLegacy(icon.itemStack.getItemMeta().displayName()).contains(filter)) {
                 filtered.add(icon);
             }
         }
@@ -99,7 +99,7 @@ public class MultiPagedGUI extends AbstractGUI {
 
             this.setIcon(rowsPerSite * 9 + 3,
                     new Icon(previous)
-                            .setName(ChatColor.GREEN + "Previous Page")
+                            .setName("§aPrevious Page")
                             .addClickAction((p) -> {
                                 siteNumber--;
                                 refresh();
@@ -112,7 +112,7 @@ public class MultiPagedGUI extends AbstractGUI {
             ItemStack next = new ItemStack(Material.ARROW);
             this.setIcon(rowsPerSite * 9 + 5,
                     new Icon(next)
-                            .setName(ChatColor.GREEN + "Next Page")
+                            .setName("§aNext Page")
                             .addClickAction((p) -> {
                                 siteNumber++;
                                 refresh();
@@ -123,7 +123,7 @@ public class MultiPagedGUI extends AbstractGUI {
         if (this.mainMenu != null) {
             this.setIcon(rowsPerSite * 9 + 4,
                     new Icon(new ItemStack(Material.NETHER_STAR))
-                            .setName(org.bukkit.ChatColor.GOLD + mainMenu.getTitle())
+                            .setName("§6" + mainMenu.getTitle())
                             .addClickAction((p) -> mainMenu.display()));
         }
     }

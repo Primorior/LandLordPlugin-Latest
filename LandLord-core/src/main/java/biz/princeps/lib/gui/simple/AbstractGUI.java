@@ -1,9 +1,9 @@
 package biz.princeps.lib.gui.simple;
 
+import biz.princeps.lib.util.LegacyText;
 import biz.princeps.lib.PrincepsLib;
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.serializer.legacy.LegacyComponentSerializer;
-import net.md_5.bungee.api.ChatColor;
 import org.bukkit.Material;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
@@ -77,7 +77,7 @@ public abstract class AbstractGUI implements InventoryHolder {
      * @return a formatted string
      */
     private String format(String toFormat) {
-        return ChatColor.translateAlternateColorCodes('&', toFormat);
+        return LegacyText.normalize(toFormat);
     }
 
     /**
@@ -168,7 +168,7 @@ public abstract class AbstractGUI implements InventoryHolder {
     private void setBackItem() {
         if (this.mainMenu != null) {
             this.setIcon(size - 5, new Icon(new ItemStack(Material.NETHER_STAR))
-                    .setName(org.bukkit.ChatColor.GOLD + mainMenu.getTitle())
+                    .setName("§6" + mainMenu.getTitle())
                     .addClickAction((player) -> mainMenu.display()));
         }
     }

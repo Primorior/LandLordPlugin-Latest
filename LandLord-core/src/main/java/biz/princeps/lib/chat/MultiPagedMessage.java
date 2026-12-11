@@ -1,11 +1,11 @@
 package biz.princeps.lib.chat;
 
-import net.md_5.bungee.api.ChatColor;
-import net.md_5.bungee.api.chat.BaseComponent;
-import net.md_5.bungee.api.chat.ClickEvent;
-import net.md_5.bungee.api.chat.ComponentBuilder;
-import net.md_5.bungee.api.chat.TextComponent;
+import biz.princeps.lib.util.LegacyText;
+import net.kyori.adventure.text.Component;
+import net.kyori.adventure.text.event.ClickEvent;
+import net.kyori.adventure.text.JoinConfiguration;
 
+import java.util.ArrayList;
 import java.util.List;
 
 /**
@@ -41,19 +41,16 @@ public class MultiPagedMessage {
         this.pointer = pointer;
     }
 
-    public BaseComponent[] create() {
+    public Component create() {
         updateTitle();
-        ComponentBuilder builder = new ComponentBuilder("");
-
-        builder.append(format(header));
-        builder.append("\n");
 
         int siteNumberToDisplay = pointer;
+        List<Component> parts = new ArrayList<>();
+        parts.add(LegacyText.toComponent(header));
 
         for (int i = siteNumberToDisplay * perSite; i < (siteNumberToDisplay + 1) * perSite; i++) {
             if (i < elements.size()) {
-                builder.append(TextComponent.fromLegacyText(format(elements.get(i))));
-                builder.append("\n");
+                parts.add(LegacyText.toComponent(elements.get(i)));
             }
         }
 
@@ -61,20 +58,16 @@ public class MultiPagedMessage {
         String cmd = command + " ";
 
         if (siteNumberToDisplay > 0) {
-            builder.append(format(previous))
-                    .event(new ClickEvent(ClickEvent.Action.RUN_COMMAND, cmd + --pointer));
+            parts.add(LegacyText.toComponent(previous)
+                    .clickEvent(ClickEvent.runCommand(cmd + --pointer)));
         }
         pointer = siteNumberToDisplay;
 
         if (siteNumberToDisplay < Math.ceil((double) elements.size() / (double) perSite) - 1) {
-            builder.append(format(next))
-                    .event(new ClickEvent(ClickEvent.Action.RUN_COMMAND, cmd + ++pointer));
+            parts.add(LegacyText.toComponent(next)
+                    .clickEvent(ClickEvent.runCommand(cmd + ++pointer)));
         }
-        return builder.create();
-    }
-
-    private String format(String header) {
-        return ChatColor.translateAlternateColorCodes('&', header);
+        return Component.join(JoinConfiguration.separator(Component.text("\n")), parts);
     }
 
 

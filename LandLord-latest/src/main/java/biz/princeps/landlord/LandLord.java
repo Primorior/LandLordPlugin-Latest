@@ -64,7 +64,8 @@ public class LandLord extends ALandLord {
         // Only relevant for worlds imported from pre-1.18 LandLord installs, where claims were created with
         // the old world height. Off by default, since every claim created on a modern server is fine.
         // https://minecraft.fandom.com/wiki/Data_version
-        int currentDataVersion = getServer().getUnsafe().getDataVersion();
+        // Server.getUnsafe is deprecated, but it is the only API exposing the world data version
+        @SuppressWarnings("deprecation") int currentDataVersion = getServer().getUnsafe().getDataVersion();
         if (currentDataVersion > 2858 && getConfig().getBoolean("check-1-18-world-heights", false)) {
             getLogger().warning("It appears that Landlord is not fully ready to run Minecraft 1.18+. " +
                     "Due to world height changes, Landlord lands must be converted. Check and adjust your " +

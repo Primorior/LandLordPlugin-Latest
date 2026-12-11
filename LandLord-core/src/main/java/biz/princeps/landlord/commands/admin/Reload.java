@@ -5,7 +5,6 @@ import biz.princeps.landlord.commands.LandlordCommand;
 import biz.princeps.lib.command.Arguments;
 import biz.princeps.lib.command.Properties;
 import com.google.common.collect.Sets;
-import org.bukkit.ChatColor;
 import org.bukkit.command.CommandSender;
 
 public class Reload extends LandlordCommand {
@@ -21,7 +20,7 @@ public class Reload extends LandlordCommand {
     public void onCommand(Properties properties, Arguments arguments) {
         CommandSender issuer = properties.getCommandSender();
 
-        issuer.sendMessage(ChatColor.RED + "Reloading is not recommended! Before reporting any bugs, please restart your server.");
+        issuer.sendMessage("§cReloading is not recommended! Before reporting any bugs, please restart your server.");
 
         plugin.getLangManager().reload();
         plugin.reloadConfig();

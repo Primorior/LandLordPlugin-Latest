@@ -1,5 +1,7 @@
 package biz.princeps.landlord.commands.claiming;
 
+import net.kyori.adventure.text.event.ClickEvent;
+import biz.princeps.lib.util.LegacyText;
 import biz.princeps.landlord.api.ILandLord;
 import biz.princeps.landlord.commands.LandlordCommand;
 import biz.princeps.landlord.commands.Landlordbase;
@@ -7,9 +9,6 @@ import biz.princeps.lib.PrincepsLib;
 import biz.princeps.lib.command.Arguments;
 import biz.princeps.lib.command.Properties;
 import com.google.common.collect.Sets;
-import net.md_5.bungee.api.chat.BaseComponent;
-import net.md_5.bungee.api.chat.ClickEvent;
-import net.md_5.bungee.api.chat.TextComponent;
 import org.bukkit.entity.Player;
 
 /**
@@ -44,12 +43,9 @@ public class Claims extends LandlordCommand {
                 lm.sendMessage(player, lm.getString(player, "Commands.Claims.message").replace("%regions%", regionCount + "")
                         .replace("%claims%", claimcount + ""));
             } else {
-                BaseComponent[] text = TextComponent.fromLegacyText(lm.getString(player, "Commands.Claims.noClaims"));
-                for (BaseComponent baseComponent : text) {
-                    baseComponent.setClickEvent(new ClickEvent(ClickEvent.Action.RUN_COMMAND,
-                            PrincepsLib.getCommandManager().getCommand(Landlordbase.class).getCommandString(Shop.class)));
-                }
-                plugin.getUtilsManager().sendBasecomponent(player, text);
+                plugin.getUtilsManager().sendComponent(player, LegacyText.toComponent(
+                        lm.getString(player, "Commands.Claims.noClaims")).clickEvent(ClickEvent.runCommand(
+                        PrincepsLib.getCommandManager().getCommand(Landlordbase.class).getCommandString(Shop.class))));
             }
         } else {
             int highestAllowedLandCount = plugin.getPlayerManager().getMaxClaimPermission(player);
