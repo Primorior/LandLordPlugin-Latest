@@ -31,7 +31,6 @@ import biz.princeps.landlord.manager.map.MapManager;
 import biz.princeps.landlord.multi.MultiTaskManager;
 import biz.princeps.landlord.persistent.LPlayer;
 import biz.princeps.landlord.placeholderapi.LLExpansion;
-import biz.princeps.landlord.placeholderapi.LLFeatherBoard;
 import biz.princeps.lib.PrincepsLib;
 import biz.princeps.lib.manager.ConfirmationManager;
 import net.milkbowl.vault.economy.Economy;
@@ -247,14 +246,10 @@ public abstract class ALandLord extends JavaPlugin implements ILandLord, Listene
 
     /**
      * Registers placeholders with different plugins
-     * TODO add FeatherBoard nop not gonna happen.
      */
     private void setupIntegrations() {
         if (getServer().getPluginManager().isPluginEnabled("PlaceholderAPI")) {
             new LLExpansion(this).register();
-        }
-        if (getServer().getPluginManager().isPluginEnabled("MVdWPlaceholderAPI")) {
-            new LLFeatherBoard(this);
         }
         if (getServer().getPluginManager().isPluginEnabled("Towny")) {
             new Towny(this);
