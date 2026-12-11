@@ -68,6 +68,12 @@ public class WGRegenerator implements IRegenerationManager {
 
                 } catch (IOException | WorldEditException e) {
                     e.printStackTrace();
+                } catch (RuntimeException | LinkageError e) {
+                    // e.g. NoSuchMethodError when the installed WorldEdit build does not match the running
+                    // Paper version
+                    plugin.getLogger().warning("WorldEdit failed to regenerate land " + landName
+                            + " (" + e + "). If this keeps happening, your WorldEdit/FAWE build likely does "
+                            + "not support this server version - please update it.");
                 }
             }
 

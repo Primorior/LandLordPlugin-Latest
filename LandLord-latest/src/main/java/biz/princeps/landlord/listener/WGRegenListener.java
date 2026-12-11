@@ -59,6 +59,12 @@ public class WGRegenListener extends BasicListener {
             Operations.complete(forwardExtentCopy);
         } catch (WorldEditException worldEditException) {
             worldEditException.printStackTrace();
+        } catch (RuntimeException | LinkageError weError) {
+            // e.g. NoSuchMethodError when the installed WorldEdit build does not match the running Paper
+            // version. The claim itself already succeeded, only the snapshot is missing.
+            plugin.getLogger().warning("WorldEdit failed to snapshot land " + e.getLand().getName()
+                    + " (" + weError + "). If this keeps happening, your WorldEdit/FAWE build likely does not "
+                    + "support this server version - please update it.");
         }
 
         File file = new File(new File(plugin.getDataFolder(), "chunksaves"), e.getLand().getName());
@@ -67,6 +73,9 @@ public class WGRegenListener extends BasicListener {
             writer.write(clipboard);
         } catch (IOException ioException) {
             ioException.printStackTrace();
+        } catch (RuntimeException | LinkageError weError) {
+            plugin.getLogger().warning("WorldEdit failed to save the snapshot of land " + e.getLand().getName()
+                    + " (" + weError + "). Regeneration of this land will not work.");
         }
 
         editSession.close();
