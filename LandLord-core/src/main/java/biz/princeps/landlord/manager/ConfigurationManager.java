@@ -3,6 +3,7 @@ package biz.princeps.landlord.manager;
 import biz.princeps.landlord.api.IConfigurationManager;
 import biz.princeps.landlord.api.ILandLord;
 import org.bukkit.World;
+import org.bukkit.configuration.ConfigurationSection;
 import org.bukkit.configuration.InvalidConfigurationException;
 import org.bukkit.configuration.file.FileConfiguration;
 import org.bukkit.configuration.file.YamlConfiguration;
@@ -30,44 +31,72 @@ public class ConfigurationManager implements IConfigurationManager {
 
     /**
      * In case you upgraded the config version (adding a field...) you have to increment the variable "version" in the
-     * config.yml. This will cause the old config to be backuped and the new (changed) config to be copied in the
-     * right place.
+     * config.yml. The existing file is then backed up as "&lt;name&gt;.v&lt;newVersion&gt;" and every key that only
+     * exists in the shipped file is merged into it, while values the user has set are kept untouched. Afterwards the
+     * version is bumped, so the update only runs once per version.
      */
     public void handleConfigUpdate(String pathToExisting, String pathInJar) {
         if (pathInJar == null || pathToExisting == null)
             return;
 
+        File existing = new File(pathToExisting);
+        // saveDefaultConfig()/saveResource() create the file on first run, nothing to update then
+        if (!existing.isFile())
+            return;
+
         try (InputStream resourceAsStream = plugin.getClass().getResourceAsStream(pathInJar)) {
-            FileConfiguration config = new YamlConfiguration();
-            File existing = new File(pathToExisting);
-            config.load(existing);
-
-            int version = config.getInt("version");
-
-            BufferedReader reader;
-            if (resourceAsStream != null)
-                reader = new BufferedReader(new InputStreamReader(resourceAsStream));
-            else {
+            if (resourceAsStream == null) {
                 plugin.getLogger().warning("You are using an unknown translation. " +
                         "Please be aware, that LandLord will not add any new strings to your translation. " +
                         "If you would like to see your translation inside the plugin, please contact the author!");
                 return;
             }
 
-            FileConfiguration jarConfig = new YamlConfiguration();
-            jarConfig.load(reader);
+            FileConfiguration config = new YamlConfiguration();
+            config.load(existing);
 
-            int i = jarConfig.getInt("version");
-            if (i > version) {
-                try (InputStream a = plugin.getClass().getResourceAsStream(pathInJar)) {
-                    Files.copy(a, Paths.get(pathToExisting + ".v" + i), StandardCopyOption.REPLACE_EXISTING);
-                }
-                plugin.getLogger().warning(pathToExisting + " config file is not up-to-date! " +
-                        "You are on version " + version + " and LandLord expects version " + i + "! " +
-                        "Please be aware, LandLord may not work as expected, take a look at generated file.");
+            FileConfiguration jarConfig = new YamlConfiguration();
+            jarConfig.load(new BufferedReader(new InputStreamReader(resourceAsStream)));
+
+            int version = config.getInt("version");
+            int jarVersion = jarConfig.getInt("version");
+            if (jarVersion <= version)
+                return;
+
+            try (InputStream a = plugin.getClass().getResourceAsStream(pathInJar)) {
+                Files.copy(a, Paths.get(pathToExisting + ".v" + jarVersion), StandardCopyOption.REPLACE_EXISTING);
             }
+
+            mergeMissing(config, jarConfig);
+            config.set("version", jarVersion);
+            config.save(existing);
+
+            plugin.getLogger().info(pathToExisting + " was on version " + version
+                    + " and has been updated to version " + jarVersion
+                    + ": missing keys were added, your existing values were kept. The old file was backed up as "
+                    + pathToExisting + ".v" + jarVersion + ".");
         } catch (IOException | InvalidConfigurationException e) {
             e.printStackTrace();
+        }
+    }
+
+    /**
+     * Adds every key that only exists in the source (the shipped file) to the target, keeping all values the
+     * target already has. Existing keys are never overwritten.
+     */
+    static void mergeMissing(FileConfiguration target, FileConfiguration source) {
+        mergeSection(target, source, "");
+    }
+
+    private static void mergeSection(FileConfiguration target, ConfigurationSection source, String prefix) {
+        for (String key : source.getKeys(false)) {
+            String path = prefix.isEmpty() ? key : prefix + "." + key;
+            Object value = source.get(key);
+            if (value instanceof ConfigurationSection) {
+                mergeSection(target, (ConfigurationSection) value, path);
+            } else if (!target.isSet(path)) {
+                target.set(path, value);
+            }
         }
     }
 
