@@ -9,6 +9,13 @@ dependencies {
     compileOnly("com.sk89q.worldedit:worldedit-bukkit:7.2.20")
     compileOnly("com.sk89q.worldguard:worldguard-bukkit:7.0.9")
     compileOnly("io.papermc:paperlib:1.0.8")
+
+    testImplementation(platform("org.junit:junit-bom:5.11.4"))
+    testImplementation("org.junit.jupiter:junit-jupiter")
+    testRuntimeOnly("org.junit.platform:junit-platform-launcher")
+    testImplementation("org.mockito:mockito-core:5.20.0")
+    // paper-api is compileOnly, the mobs tests mock parts of it, so it needs to be on the test classpath too
+    testImplementation("io.papermc.paper:paper-api:26.3.build.273-stable")
 }
 
 description = "LandLord-latest"
@@ -37,7 +44,7 @@ tasks {
     }
 
     test {
-        useJUnit()
+        useJUnitPlatform()
         testLogging {
             events("passed", "skipped", "failed")
         }
