@@ -25,7 +25,7 @@ public class RegenerationManager implements IRegenerationManager {
         com.sk89q.worldedit.world.World weWorld = BukkitAdapter.adapt(world);
         Region region = regionForChunk(x, z, weWorld.getMinY(), weWorld.getMaxY());
         WorldEdit worldEdit = WorldEdit.getInstance();
-        EditSession editSession = worldEdit.getEditSessionFactory().getEditSession(weWorld, -1);
+        EditSession editSession = worldEdit.newEditSession(weWorld);
         weWorld.regenerate(region, editSession);
         editSession.close();
     }

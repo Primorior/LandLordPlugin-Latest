@@ -35,7 +35,7 @@ public class DataStack {
     }
 
     public ItemStack getItemStack() {
-        return new ItemStack(mat, 1, (short) 0);
+        return new ItemStack(mat, 1);
     }
 
     public void place(World w, int x, int y, int z) {

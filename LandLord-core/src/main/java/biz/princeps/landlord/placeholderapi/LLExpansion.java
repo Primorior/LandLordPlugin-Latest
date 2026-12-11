@@ -41,12 +41,12 @@ public class LLExpansion extends PlaceholderExpansion {
 
     @Override
     public String getAuthor() {
-        return String.valueOf(plugin.getDescription().getAuthors());
+        return String.valueOf(plugin.getPluginMeta().getAuthors());
     }
 
     @Override
     public String getVersion() {
-        return plugin.getDescription().getVersion();
+        return plugin.getPluginMeta().getVersion();
     }
 
     @Override

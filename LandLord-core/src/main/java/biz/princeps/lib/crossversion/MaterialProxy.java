@@ -31,6 +31,8 @@ public enum MaterialProxy {
         return new ItemStack(Material.valueOf(latest));
     }
 
+    // only reachable on 1.12, where the data-value constructor is the only way to pick a wool color
+    @SuppressWarnings("deprecation")
     ItemStack getLegacy() {
         return new ItemStack(Material.valueOf(legacy), 1, legacybyte);
     }

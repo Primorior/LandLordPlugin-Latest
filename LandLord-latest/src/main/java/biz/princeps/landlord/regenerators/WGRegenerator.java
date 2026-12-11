@@ -54,7 +54,7 @@ public class WGRegenerator implements IRegenerationManager {
             if (Files.exists(path)) {
                 ClipboardFormat format = BuiltInClipboardFormat.SPONGE_SCHEMATIC;
 
-                try (EditSession editSession = worldEdit.getEditSessionFactory().getEditSession(weWorld, -1);
+                try (EditSession editSession = worldEdit.newEditSession(weWorld);
                      ClipboardReader reader = format.getReader(Files.newInputStream(path))) {
 
                     Clipboard clipboard = reader.read();

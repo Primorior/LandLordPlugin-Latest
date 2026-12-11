@@ -49,7 +49,7 @@ public class WGRegenListener extends BasicListener {
 
         WorldEdit worldEdit = WorldEdit.getInstance();
         com.sk89q.worldedit.world.World weWorld = BukkitAdapter.adapt(world);
-        EditSession editSession = worldEdit.getEditSessionFactory().getEditSession(weWorld, -1);
+        EditSession editSession = worldEdit.newEditSession(weWorld);
 
         BlockArrayClipboard clipboard = new BlockArrayClipboard(region);
         clipboard.setOrigin(region.getMinimumPoint());
