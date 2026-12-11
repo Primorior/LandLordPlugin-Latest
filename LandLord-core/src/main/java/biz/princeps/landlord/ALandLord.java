@@ -51,6 +51,11 @@ import java.util.regex.Pattern;
  */
 public abstract class ALandLord extends JavaPlugin implements ILandLord, Listener {
 
+    /**
+     * Id of the periodically scheduled autosave task, -1 if no autosave is scheduled.
+     */
+    private int autosaveTaskId = -1;
+
     protected IWorldGuardManager worldGuardManager;
     protected IUtilsManager utilsManager;
     protected IMaterialsManager materialsManager;
@@ -80,11 +85,15 @@ public abstract class ALandLord extends JavaPlugin implements ILandLord, Listene
         setupListeners();
         setupPlayers();
         setupMultiTaskManager();
+        setupAutosave();
         postloadPrincepsLib();
     }
 
     @Override
     public void onDisable() {
+        if (autosaveTaskId != -1) {
+            getServer().getScheduler().cancelTask(autosaveTaskId);
+        }
         if (multiTaskManager != null) {
             getLogger().info("Cancelling remaining tasks...");
             int clearedTasks = multiTaskManager.clear();
@@ -273,6 +282,22 @@ public abstract class ALandLord extends JavaPlugin implements ILandLord, Listene
     private void setupMultiTaskManager() {
         this.multiTaskManager = new MultiTaskManager(this);
         multiTaskManager.initTask();
+    }
+
+    /**
+     * Periodically saves the data of all online players to the storage backend, so a server crash does not wipe
+     * everything since the last quit. Runs async, since saving does blocking IO (file access / sql queries).
+     * Can be configured via the "Autosave" section in the config.
+     */
+    private void setupAutosave() {
+        if (!getConfig().getBoolean("Autosave.enabled", true)) {
+            return;
+        }
+
+        // interval is configured in minutes
+        long intervalTicks = getConfig().getInt("Autosave.interval", 15) * 60L * 20L;
+        autosaveTaskId = getServer().getScheduler().runTaskTimerAsynchronously(this,
+                () -> lPlayerManager.saveAllOnlineSync(), intervalTicks, intervalTicks).getTaskId();
     }
 
     private Economy getVault() {

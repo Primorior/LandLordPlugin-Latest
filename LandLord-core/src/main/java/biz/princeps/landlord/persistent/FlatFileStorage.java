@@ -64,8 +64,10 @@ public class FlatFileStorage implements IStorage {
                 TimeUtil.stringToTime(sec.getString("lastlogin")));
     }
 
+    // synchronized, since the async autosave and main thread saves (e.g. on quit) mutate the same
+    // YamlConfiguration concurrently
     @Override
-    public void savePlayer(IPlayer p, boolean async) {
+    public synchronized void savePlayer(IPlayer p, boolean async) {
         ConfigurationSection sec = customConfig.createSection(p.getUuid().toString());
         sec.set("claims", p.getClaims());
         sec.set("home", SpigotUtil.exactlocationToString(p.getHome()));
