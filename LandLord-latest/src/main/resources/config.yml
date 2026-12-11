@@ -815,9 +815,5 @@ worlds:
   world_nether:
   world_the_end:
 
-# Sorry for the opt-out, I don't really like that. I would not opt-out for something more important. This data keeps me motivated :)
-EnableMetrics: true
-checkUpdatesPeriodically: true
-checkUpdateOnStart: true
 check-1-18-world-heights: false
 version: 35
