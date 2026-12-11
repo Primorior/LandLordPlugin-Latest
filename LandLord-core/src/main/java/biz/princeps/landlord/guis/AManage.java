@@ -484,7 +484,7 @@ public class AManage extends AbstractGUI {
                             spreadIcon.addClickAction((p2) -> {
                                 for (IMob m : plugin.getMobManager().values()) {
                                     // Skip mob if its not in the list, because that means this mob should not be manageable
-                                    if (!toggleMobs.contains(m.getName()) || !player.hasPermission(m.getPermission())) {
+                                    if (!toggleMobs.contains(m.getName()) || !canManageMob(m)) {
                                         continue;
                                     }
 
@@ -502,7 +502,7 @@ public class AManage extends AbstractGUI {
                 String titleMob = lm.getRawString("Commands.Manage.AllowMob-spawning.toggleItem.title");
                 for (IMob m : plugin.getMobManager().values()) {
                     // Skip mob if its not in the list, because that means this mob should not be manageable
-                    if (!toggleMobs.contains(m.getName()) || !player.hasPermission(m.getPermission())) {
+                    if (!toggleMobs.contains(m.getName()) || !canManageMob(m)) {
                         continue;
                     }
 
@@ -596,6 +596,17 @@ public class AManage extends AbstractGUI {
 
             this.setIcon(position++, icon);
         }
+    }
+
+    /**
+     * Checks whether the player is allowed to manage the given mob.
+     * Bukkit only expands "x.*" wildcard permissions that are declared with children in plugin.yml, and the
+     * mob-spawning wildcard is not, so the wildcard node has to be checked explicitly. Without this, the mob gui
+     * stays empty for everyone.
+     */
+    private boolean canManageMob(IMob mob) {
+        return player.hasPermission(mob.getPermission())
+                || player.hasPermission("landlord.player.manage.mob-spawning.*");
     }
 
     private String formatMobState(boolean bool) {

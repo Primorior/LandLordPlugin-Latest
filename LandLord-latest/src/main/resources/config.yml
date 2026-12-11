@@ -715,7 +715,6 @@ Manage:
       - ZOMBIE
       - SLIME
       - GHAST
-      - PIG_ZOMBIE
       - ENDERMAN
       - CAVE_SPIDER
       - SILVERFISH
@@ -727,6 +726,7 @@ Manage:
       - PIG
       - SHEEP
       - COW
+      - MOOSHROOM
       - CHICKEN
       - SQUID
       - WOLF
